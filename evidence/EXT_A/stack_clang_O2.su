@@ -1,0 +1,8 @@
+src/second_order.c:11:vmar_cin_motion2	95000	static
+src/second_order.c:10:scale6	184	static
+src/second_order.c:9:axpy	248	static
+src/second_order.c:52:vmar_cin_point_acceleration	584	static
+src/second_order.c:51:rotate	248	static
+src/second_order.c:76:vmar_cin_motion2_bridge	96408	static
+src/second_order.c:74:unpack	56	static
+src/second_order.c:90:vmar_cin_point_acceleration_bridge	232	static

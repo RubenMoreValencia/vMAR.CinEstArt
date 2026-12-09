@@ -4,7 +4,7 @@ title: "vMAR.CinEstArt: Cinemática de Sistemas Articulados"
 authors:
   - family-names: More Valencia
     given-names: Rubén Alexander
-version: 1.0.0
+version: 1.1.0
 license: MIT
 repository-code: "https://github.com/RubenMoreValencia/vMAR.CinEstArt"
 url: "https://github.com/RubenMoreValencia/vMAR.CinEstArt"

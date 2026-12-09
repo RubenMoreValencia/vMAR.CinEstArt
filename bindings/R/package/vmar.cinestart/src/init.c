@@ -13,6 +13,8 @@ static const R_CMethodDef methods[] = {
     {"vmar_cin_relative_bridge", (DL_FUNC) &vmar_cin_relative_bridge, 5},
     {"vmar_cin_point_bridge", (DL_FUNC) &vmar_cin_point_bridge, 5},
     {"vmar_cin_ik_bridge", (DL_FUNC) &vmar_cin_ik_bridge, 25},
+    {"vmar_cin_motion2_bridge", (DL_FUNC) &vmar_cin_motion2_bridge, 20},
+    {"vmar_cin_point_acceleration_bridge", (DL_FUNC) &vmar_cin_point_acceleration_bridge, 8},
     {NULL, NULL, 0}
 };
 void attribute_visible R_init_vmar_cinestart(DllInfo *dll) {

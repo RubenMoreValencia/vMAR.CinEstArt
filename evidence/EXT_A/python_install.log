@@ -1,0 +1,12 @@
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./bindings/python
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: vmar-cinestart
+  Building wheel for vmar-cinestart (pyproject.toml): started
+  Building wheel for vmar-cinestart (pyproject.toml): finished with status 'done'
+  Created wheel for vmar-cinestart: filename=vmar_cinestart-1.1.0-py3-none-any.whl size=7934 sha256=ffdd01f04cd9f2e2e8c8868f6e2c58a4d9a740baa6ee0970c3ce81ab23a79641
+  Stored in directory: /tmp/pip-ephem-wheel-cache-q_3vcjyh/wheels/83/56/ce/2ff9bab80f9fcf104859a266fc7d98f4a7b27f394244ee8423
+Successfully built vmar-cinestart
+Installing collected packages: vmar-cinestart
+Successfully installed vmar-cinestart-1.1.0

@@ -1,0 +1,3 @@
+# Publicación de 1.1.0 en el repositorio existente
+
+La distribución limpia contiene los archivos enumerados en SHA256SUMS y el propio manifiesto. No contiene .git, build, bibliotecas compiladas ni entornos virtuales. Para actualizar un clon existente conservar .git y la historia de 1.0.0. Sincronizar primero los cambios remotos desde GitHub Desktop, verificar que no haya cambios locales sin guardar y copiar únicamente archivos de la distribución. No crear un repositorio nuevo ni reemplazar todo el directorio del clon. Revisar Changes, ejecutar `python3 scripts/manifest_final.py` y realizar commit/push manual. Los logs históricos pueden contener rutas locales del investigador; revisar antes de publicación. No se crea tag/release automáticamente.

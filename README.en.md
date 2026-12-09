@@ -1,68 +1,75 @@
-# vMAR.CinEstArt 1.0.0
+# vMAR.CinEstArt 1.1.0 — Articulated-system kinematics
 
-**Scientific articulated-system kinematics engine**  
-DSNeuralRNAS philosophy · vMAR ecosystem · Rubén Alexander More Valencia
+**Scientific C23 engine · DSNeuralRNAS philosophy · vMAR ecosystem**  
+Author: Rubén Alexander More Valencia.
 
-[Español](README.md) · [SPEC](docs/SPEC_CinEstArt_1.0.0.md) · [API/ABI](docs/API_ABI_1.0.0.md) · [Trazabilidad / Traceability](docs/TRAZABILIDAD_FINAL.csv) · [Evidence](evidence/STATUS.md) · [MIT](LICENSE)
+[Español](README.md) · [EXT-A contract](docs/SPEC_MP_F4_EXT_A.md) · [API 1.1.0](docs/API_ABI_1.1.0.md) · [Evidence](evidence/EXT_A/STATUS.md) · [MIT](LICENSE)
 
-**Status:** MP-F4-Final HF1 technology gates passed on December 9, 2026, on Intel macOS 15.7.9 (C23, R and Python). MP-F4-Final-DOC updates documentation without changing the mathematical version, engines or interfaces. It does not certify pending scientific extensions or create a GitHub tag/release.
+**Status:** MP-F4-EXT-A validated on December 9, 2026, on Intel macOS, with RDOC regeneration and R CMD check `Status: OK`. Validation covers the implemented fixed-root, scalar-joint profile. Remote publication and release tags remain the researcher's decision.
 
-## 1. Purpose and architecture
-
-CinEstArt integrates representation, geometric configuration, differential motion, mobility diagnostics and local configuration search. It uses [vMAR.NumAlg 1.2.0](https://github.com/RubenMoreValencia/vMAR.NumAlg) and [vMAR.GeoAlgSpa 1.0.0](https://github.com/RubenMoreValencia/vMAR.GeoAlgSpa) through a single C23 engine. R and Python are consumers; independent oracles are not mathematical fallbacks.
+## Architecture and capabilities
 
 ```mermaid
 flowchart TD
-    NA["vMAR.NumAlg 1.2.0"] --> GEO["vMAR.GeoAlgSpa 1.0.0"]
-    NA --> CIN["vMAR.CinEstArt 1.0.0"]
-    GEO --> CIN
-    CIN --> A["A · Topology"]
-    A --> B["B · Forward kinematics"]
-    B --> C["C · Differential kinematics"]
-    C --> D["D · Spectral diagnostics"]
-    D --> E["E · Inverse kinematics"]
-    CIN --> R["R · Native package"]
-    CIN --> P["Python · ctypes"]
-    CIN --> N["C23 · CMake"]
+    N[NumAlg 1.2.0] --> G[GeoAlgSpa 1.0.0]
+    N --> C[CinEstArt 1.1.0]
+    G --> C
+    C --> A[A-E: topology, poses, Jacobians, diagnostics, IK]
+    C --> X[EXT-A: accelerations and bias]
+    A --> D[F5-S: intended dynamics consumer]
+    X --> D
+    C --> R[R: registered interface]
+    C --> P[Python: ctypes]
 ```
 
 | Block | Scientific capability |
 |---|---|
-| A | Rooted-tree topology, frames, fixed/revolute/prismatic joints |
-| B | Absolute and relative SE(3) poses, point action |
-| C | Point, body and spatial Jacobians; tangents and velocities |
-| D | SVD, numerical rank, conditioning, pseudoinverse, projectors and Tikhonov |
-| E | Local inverse kinematics, joint bounds, redundancy and geometric exploration |
+| A | Rooted trees, frames, fixed/revolute/prismatic joints |
+| B | Forward kinematics, absolute/relative SE(3) poses and point action |
+| C | Point/body/spatial Jacobians, tangents and velocities |
+| D | SVD, rank, conditioning, pseudoinverse, Tikhonov and projectors |
+| E | Local inverse kinematics, bounds, secondary posture and geometric exploration |
+| EXT-A | Poses, body twists, twist derivatives, bias and fixed-point acceleration |
 
-**Implemented profile:** fixed root, up to 256 bodies and 255 scalar coordinates, tasks with 1–6 components, 1–32 tangent directions per call and 26 C23 symbols. SI units, radians, active right-handed rotations, angular–linear twists. Normalized Jacobian A = W_t J S_q separates task and joint scales; expected rank is declared by the consumer.
+Capacity: 1–256 bodies, 0–255 scalar coordinates, up to 32 tangent directions, inverse tasks of 1–6 components. The 26 previous C23 symbols are preserved; four are added. The CMake package requires exact version 1.1.0. A–E mathematical sources are unchanged.
 
-## 2. Scientific and technical validation
+## Second order and the F5-S consumer contract
 
-| Environment | Checks A–E | Evidence |
+For each edge, let `X_i = Ad(T_ip)` and `S_i` denote its local joint motion subspace. Recursion computes
+
+$$V_i=X_iV_p+S_iv_i$$
+
+$$A_i=X_iA_p+S_ia_i+\operatorname{ad}(V_i)S_iv_i,$$
+
+$$c_i=A_i(q,v,0).$$
+
+`A_i` is the time derivative of body-twist components, not Cartesian origin acceleration. For a fixed local point `p`, with `V=[ω;u]` and `A=[α;b]`, world acceleration is `R(b + ω×u + α×p + ω×(ω×p))`. Fixed root: V=A=c=0. Gravity is outside CinEstArt.
+
+GeoAlgSpa supplies transforms and spatial algebra, NumAlg numerical algebra. Neither NumPy nor R is a runtime mathematical engine. The new oracles use standard Python and base R; historical regression tools retain their test dependencies (including NumPy in D/E).
+
+## Recorded reproducible validation
+
+| Environment | Cumulative checks | Evidence |
 |---|---:|---|
-| C23 Release | 93,889 | [7/7](evidence/Final_local_gates/cin-ctest.log) |
-| C23 ASan/UBSan | 93,889 | [7/7](evidence/Final_local_gates/san-ctest.log) |
-| Python | 230,553 | [PASS](evidence/Final_local_gates/python-final-pass.txt) · [4/4 pytest](evidence/Final_local_gates/python-pytest.log) |
-| RStudio | 199,600 | [PASS](evidence/Final_local_gates/R-final-pass.txt) · [R CMD check: Status OK](evidence/Final_local_gates/R-check.log) |
-| API C23 | 26 symbols | [API](evidence/Final_local_gates/public-symbols.txt) |
-| Nonlinear benchmark | 150/150 reached | [CSV](evidence/Final_local_gates/benchmark_nonlinear.csv) |
+| C23 | 98,607 per modality | [Release](evidence/EXT_A/local_gates/cin-ctest.log), [ASan/UBSan](evidence/EXT_A/local_gates/san-ctest.log): 8/8 suites |
+| Python | 286,017 | [5/5 pytest](evidence/EXT_A/local_gates/python-pytest.log), [EXT-A 55,464](evidence/EXT_A/local_gates/python_EXT_A.log) |
+| R | 232,948 | [R CMD check OK](evidence/EXT_A/local_gates/R-check.log), [EXT-A 33,348](evidence/EXT_A/local_gates/R_EXT_A.log) |
+| ABI | 30 symbols | [Record](evidence/EXT_A/local_gates/public-symbols.txt) |
+| F5-S | PASS | [Pendulum torque](evidence/EXT_A/local_gates/consumer_EXT_A.log) |
 
-**524,042 checks** = 93,889 Release + 230,553 Python + 199,600 R. Sanitizers repeat the native checks; counts are not independent statistical samples. Full oracle counts are based on the researcher's execution records. Selected logs, gate receipts and benchmarks are published, but not all raw oracle CSVs.
+**617,572 cumulative computational checks** (one C23 modality + R + Python), not independent statistical samples. EXT-A adds 93,530 checks. New raw oracle CSVs are available ([Python](evidence/EXT_A/local_gates/python_EXT_A.csv), [R](evidence/EXT_A/local_gates/R_EXT_A.csv)); A–E totals are from the researcher's execution records. R check used no-manual/no-build-vignettes options; this does not constitute CRAN certification. [Receipts](evidence/EXT_A/local_gates/) identify the same native libraries. The 1.0.0 evidence in `evidence/Final_local_gates` is historical.
 
-The [C23](evidence/Final_local_gates/installed.sha256), [R](evidence/Final_local_gates/R-installed.sha256) and [Python](evidence/Final_local_gates/python-installed.sha256) binary fingerprints match. R CMD check ran without manual or vignettes; no CRAN certification is claimed. The 21 native mathematical files from 0.6.0 were preserved byte-for-byte ([record](evidence/Final_math_source_preservation.log)).
+### Analytic example and performance
 
-### Singularities and motion quality
+The 2R case (L1=1.5 m; L2=1 m; q=(0,0), v=(1,2) rad/s, a=(0,0)) yields point velocity (0, 4.5, 0) m/s and acceleration (-10.5, 0, 0) m/s². The F5-S preflight matches the analytic pendulum torque of 6.55631030088 N·m; it is not a full dynamics implementation.
 
-The 2R example starts fully extended, with links of 1.5 m and 1 m and rank 1. Controlled exploration reaches (2, 0) from (2.5, 0) in six accepted steps, one escape and normalized residual about 2.04 × 10⁻¹¹ (unit scales). The first displacement recovers mobility; damping and exploration are complementary.
+The [EXT-A benchmark](evidence/EXT_A/local_gates/benchmark_EXT_A.csv) measures the full call, including FFI packing, topology, FK, propagation and unpacking (20 repetitions per condition). On Intel macOS the 256-body median times were approximately 20.657 ms (chain) and 18.879 ms (tree), with p95 values of 22.598 and 19.791 ms. Models have different mobile-joint counts; the difference cannot be attributed solely to topology. Hard real-time deadlines are not certified.
 
-Oracle E includes 151 conditions: 143 reached, 7 stalled, 1 iteration limit. Non-success terminations are part of the validation set. The [HF1 nonlinear benchmark](evidence/Final_local_gates/benchmark_nonlinear.csv) covers five cases × three strategies × ten repetitions: 150/150 goals reached, maximum normalized residual 4.95 × 10⁻¹⁰. No universal winner or real-time guarantee is claimed. Repetitions measure timing on that platform.
+## Installation from source and C23/CLion validation
 
-## 3. Reproducible installation — C23 / CLion
-
-Requirements: Git, Bash, CMake with C23 support, C23 compiler, Python 3 and shasum. Scripts cover macOS and Linux; full validation of this distribution was recorded on Intel macOS. Dependency revisions are pinned in [dependencies.lock](docs/dependencies.lock). The gates check HEAD or pinned build-input blobs, not arbitrary revisions. Start in a fresh working directory:
+Requirements: Git, Bash, CMake, a C23 compiler, Python 3 for the manifest, shasum. Use a fresh working directory. Dependencies are pinned ([lock](docs/dependencies.lock)). Scripts support macOS and Linux; the full validation recorded here was conducted on Intel macOS.
 
 ```bash
-# In a new working directory:
 git clone https://github.com/RubenMoreValencia/vMAR.CinEstArt.git
 git clone https://github.com/RubenMoreValencia/vMAR.NumAlg.git
 git clone https://github.com/RubenMoreValencia/vMAR.GeoAlgSpa.git
@@ -72,114 +79,65 @@ cd vMAR.CinEstArt
 python3 scripts/manifest_final.py
 export NUMALG_SOURCE="$(cd ../vMAR.NumAlg && pwd)"
 export GEOALGSPA_SOURCE="$(cd ../vMAR.GeoAlgSpa && pwd)"
-# Validated macOS profile (omit on Linux):
+# On Intel macOS, to reproduce the validated profile:
 # export MACOSX_DEPLOYMENT_TARGET=15.7
-bash scripts/validar_mpf4final_c23.sh deps
-bash scripts/validar_mpf4final_c23.sh native
+bash scripts/validar_mpf4exta_c23.sh deps
+bash scripts/validar_mpf4exta_c23.sh native
 ```
 
-For CLion, open the root and configure Release with CMAKE_PREFIX_PATH set to the absolute `build-mpf4final/prefix` path, BUILD_TESTING=ON and CIN_CORE_ONLY=OFF. Core-only mode is not the complete engine. Rebuilding regenerates local receipts.
-
-### Installed C23 consumer
+CLion: open the root, Release profile, set `CMAKE_PREFIX_PATH` to the absolute `build-mpf4exta/prefix` path, `BUILD_TESTING=ON`, `CIN_CORE_ONLY=OFF`. Do not use the historical 1.0.0 validation scripts for 1.1.0. C23 consumers link `vmar::vmar_cinestart`; see the [F5-S example](examples/consumer_EXT_A.c).
 
 ```bash
-cmake -S examples -B build-consumer -DCMAKE_PREFIX_PATH="$PWD/build-mpf4final/prefix"
+cmake -S examples -B build-consumer -DCMAKE_PREFIX_PATH="$PWD/build-mpf4exta/prefix"
 cmake --build build-consumer
-./build-consumer/cin_consumer_E
+./build-consumer/cin_consumer_EXT_A
 ```
 
-[Consumer E](examples/consumer_E.c) solves the singular 2R example and checks residual and exploration. Other consumers: [B](examples/consumer.c), [C](examples/consumer_C.c), [D](examples/consumer_D.c). They link `vmar::vmar_cinestart`.
+## RStudio — vmar.cinestart package
 
-## 4. RStudio — vmar.cinestart package
-
-Start a fresh R session in the root. The runner executes oracles, generates Rd and NAMESPACE with roxygen2, builds the package and runs R CMD check. Only Status: OK produces the R receipt. The native library must already be installed.
+From the repository root, in a fresh session after the native gate:
 
 ```r
-# From the repository root, after the native gate:
-# install.packages(c("roxygen2", "testthat"))
-source("reference/run_in_RStudio_MP_F4_Final.R", encoding = "UTF-8")
-Sys.setenv(VMAR_CINESTART_PREFIX = normalizePath("build-mpf4final/prefix"))
-install.packages("build-mpf4final/vmar.cinestart_1.0.0.tar.gz",
-                 repos = NULL, type = "source")
-library(vmar.cinestart)
-cin_twist(1L, c(0, 0, 1), 0.5)
+# If test tools are missing: install.packages(c("roxygen2", "testthat"))
+source("reference/run_in_RStudio_MP_F4_EXT_A.R", encoding="UTF-8")
+source("examples/example_EXT_A.R", encoding="UTF-8")
 ```
 
-Registered 2R inverse-kinematics example:
+The runner generates NAMESPACE/Rd, builds, checks and installs 1.1.0. RDOC regenerates both new help files in staging. The example uses the checked installation namespace. [R package sources and documentation](bindings/R/package/vmar.cinestart/).
 
-```r
-I <- as.double(diag(3))
-marcos <- c(1L, 2L, 3L)
-padres <- c(-1L, 0L, 1L)
-tipos <- c(0L, 1L, 1L)
-ejes <- rbind(c(0,0,0), c(0,0,1), c(0,0,1))
-home <- rbind(c(I,0,0,0,1,1), c(I,0,0,0,1,2),
-              c(I,1.5,0,0,2,3))
-r <- cin_inversa(marcos, padres, tipos, ejes, home,
-                 cuerpo=2L, mascara=3L, p=c(1,0,0),
-                 objetivo=c(2,0,0), q0=c(0,0),
-                 inferior=c(-3,-3), superior=c(3,3),
-                 escala_tarea=c(1,1), escala_articular=c(1,1),
-                 cfg=cin_config_inversa(2L, estrategia=2L))
-print(r[c("reason", "q", "final_norm", "escapes")])
-stopifnot(r$reason == "reached", r$final_norm <= 1e-9)
-cin_traza(r)
-```
+## Python — vmar-cinestart package
 
-`cin_traza` distinguishes the residual after a step from the diagnostic before it; the initial row has no diagnostic. [R package and documentation](bindings/R/package/vmar.cinestart).
-
-## 5. Python — vmar-cinestart package
-
-Python ≥3.10. NumPy and pytest are reference/testing tools. The gate installs the package in an isolated location, runs pytest and all oracles.
+Python ≥3.10; bindings use the standard library only. Prepare a test environment outside the repository:
 
 ```bash
 python3 -m venv "$HOME/.venvs/cinestart"
 source "$HOME/.venvs/cinestart/bin/activate"
-python -m pip install "setuptools>=77" wheel numpy pytest
+python -m pip install 'setuptools>=77' wheel numpy pytest
 export PYTHON="$(command -v python)"
-bash scripts/validar_mpf4final_python.sh
-# Use the isolated, checked installation produced by the gate:
-export PYTHONPATH="$PWD/build-mpf4final/python-site"
+bash scripts/validar_mpf4exta_python.sh
+export PYTHONPATH="$PWD/build-mpf4exta/python-site"
 case "$(uname -s)" in
-  Darwin) export CINESTART_LIB="$PWD/build-mpf4final/prefix/lib/libvmar_cinestart.dylib";;
-  Linux) export CINESTART_LIB="$PWD/build-mpf4final/prefix/lib/libvmar_cinestart.so";;
+  Darwin) export CINESTART_LIB="$PWD/build-mpf4exta/prefix/lib/libvmar_cinestart.dylib";;
+  Linux) export CINESTART_LIB="$PWD/build-mpf4exta/prefix/lib/libvmar_cinestart.so";;
 esac
+"$PYTHON" examples/example_EXT_A.py
 ```
 
-Run in that environment:
+NumPy is installed here for historical regressions only, not as a package dependency. Run the new NumPy-free oracle separately:
 
-```python
-from vmar_cinestart import Engine
-from vmar_cinestart.inverse import config, ik
-
-engine = Engine()
-I = [1,0,0, 0,1,0, 0,0,1]
-frames, parents, kinds = [1,2,3], [-1,0,1], [0,1,1]
-axes = [[0,0,0], [0,0,1], [0,0,1]]
-home = [I + [0,0,0,1,1], I + [0,0,0,1,2], I + [1.5,0,0,2,3]]
-r = ik(engine, frames, parents, kinds, axes, home,
-       target=2, mask=3, point=[1,0,0], goal=[2,0,0], goal_R=I,
-       q0=[0,0], lower=[-3,-3], upper=[3,3],
-       task_scale=[1,1], joint_scale=[1,1], posture=[0,0],
-       cfg=config(expected=2, strategy=2))
-print(r["reason"], r["q"], r["final_norm"], r["escapes"])
-assert r["reason"] == "reached" and r["final_norm"] <= 1e-9
+```bash
+"$PYTHON" reference/oracle_motion2.py --lib "$CINESTART_LIB" \
+    --out build-mpf4exta/evidence/python_EXT_A.csv
 ```
 
-Mask 3 selects x and y; body indices are zero-based. Expected result: `reached`, approximately q = (0.50536, −1.31812) and residual ≤10⁻⁹; alternative branches may differ by strategy. Documentation examples follow public signatures and the validated installed consumer; they were not re-executed during DOC.
+After all three gates pass, `bash scripts/consolidar_gates_exta.sh` promotes checked documentation and records new evidence. It does not publish remotely.
 
-## 6. Research and reproduction
+## Documentation, scope and continuity
 
-- Notebooks: [A](examples/CinEstArt_A.ipynb) · [B](examples/CinEstArt_B.ipynb) · [C](examples/CinEstArt_C.ipynb) · [D](examples/CinEstArt_D.ipynb) · [E](examples/CinEstArt_E.ipynb). Adjust paths to the installed 1.0.0 library.
-- [Independent oracles](reference/) and [benchmarks](benchmarks/).
-- [Linear benchmark](evidence/Final_local_gates/benchmark_E.csv) and [nonlinear benchmark](evidence/Final_local_gates/benchmark_nonlinear.csv).
-- [Evidence status and provenance](evidence/STATUS.md), [specification](docs/SPEC_CinEstArt_1.0.0.md), [API/ABI](docs/API_ABI_1.0.0.md) and [traceability](docs/TRAZABILIDAD_FINAL.csv).
-- After reproducing all three gates, run `bash scripts/consolidar_gates_final.sh` to record new local receipts and update the manifest. It does not publish automatically.
+[EXT-A notebook](examples/CinEstArt_EXT_A.ipynb) · [Oracles](reference/) · [Benchmarks](benchmarks/) · [F5-S contract](docs/CONTRATO_CONSUMIDOR_MP_F5_EXT0.md) · [Gap matrix](docs/MATRIZ_BRECHAS_MP_F5_EXT0.csv) · [1.0.0 history](docs/historical_1.0.0/) · [Historical 1.0.0 API](docs/API_ABI_1.0.0.md).
 
-## 7. Scope and limitations
+The current profile has n_q=n_v, fixed root and acyclic trees. Floating bases, nonscalar joints, closed loops, dynamics, time planning, contact and general constrained optimization are outside the implementation. IK is local; diagnostics depend on declared scales and expected rank. Unresolved governing SPEC-04–06/D04 remain pending. No generality beyond implemented capabilities is certified.
 
-The implemented profile has n_q = n_v, a fixed root and a loop-free tree. Nonscalar generalized coordinates, floating bases, closed loops, mass, forces, dynamics, collisions and global planning are outside the implementation. Inverse search is local: stagnation is not proof of global infeasibility. SO(3) uses the principal logarithm and is not globally differentiable at π. Contextual damping is not meta-learning. Original governing SPEC-04–06 and D04 documents have not been recovered verbatim; the consolidated specification does not replace them. Formal resolution remains pending.
+Next consumer: **vMAR.DinDifMBody, F5-S profile**. Dynamics and forces belong to that engine; differential integration to vMAR, time planning to PlanTray, and control to CtrlMov. Extend capabilities only when scientifically justified by a consumer.
 
-## 8. Authorship, citation and license
-
-Rubén Alexander More Valencia · DSNeuralRNAS philosophy. See [CITATION.cff](CITATION.cff), [CHANGELOG](CHANGELOG.md) and [MIT license](LICENSE). Cite the concrete repository revision, dependency revisions and experimental protocol when reporting results.
+Author: Rubén Alexander More Valencia. [CITATION.cff](CITATION.cff) · [CHANGELOG](CHANGELOG.md) · [MIT license](LICENSE). Cite the concrete revision, dependency revisions and experimental protocol.

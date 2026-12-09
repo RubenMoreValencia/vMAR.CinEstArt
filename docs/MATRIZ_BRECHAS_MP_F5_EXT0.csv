@@ -1,0 +1,22 @@
+id,capacidad,propietario,estado,accion,consumidor,gate
+B01,Topologia y offsets,CinEstArt,disponible,reutilizar vmar_cin_topology,F5 recursivo,preflight orden y ramas
+B02,Pose relativa y absoluta,CinEstArt,disponible,reutilizar FK y relative,F5 X_i,marcos y composicion
+B03,Subespacio articular escalar,CinEstArt,disponible,reutilizar joint_twist,F5 proyeccion de fuerza,trabajo virtual
+B04,Twist corporal y espacial,CinEstArt,disponible,reutilizar velocities,F5 sesgo,referencia primer orden
+B05,Aceleracion corporal y sesgo,CinEstArt,pendiente EXT-A,recurrencia con cross_motion,RNEA y control de aceleracion,referencia analitica y C23 R Python
+B06,Aceleracion punto fijo,CinEstArt,pendiente EXT-A,accion sobre pose twist y derivada,validacion mecanica y control,2R centripeto
+B07,Jdot completo,CinEstArt,diferido,solo accion Jdot v por ahora,F5 no exige matriz,justificacion consumidor
+B08,Adjuntos y fuerza dual,GeoAlgSpa,disponible,spatial_motion y spatial_force,RNEA,potencia dual
+B09,Productos cruzados espaciales,GeoAlgSpa,disponible,cross_motion y cross_force,EXT-A y RNEA,signos y marcos
+B10,Inercia y energia espacial,GeoAlgSpa,disponible,spatial_inertia check reframe momentum energy power,F5 asignacion fisica,masa positiva y tensor valido
+B11,Masa generalizada y fuerzas,DinDifMBody,pendiente F5,RNEA CRBA y FD,F5,ID FD energia y simetria
+B12,Resolucion SPD,NumAlg,disponible,Cholesky solve sin inversa explicita,F5 FD,fallo explicito y residual
+B13,Integracion euclidiana,vMAR,disponible en copia inspeccionada,verificar pin y adaptar vmar_field_fn,F5-G,refinamiento y errores
+B14,Mapa N y retraction,CinEstArt y GeoAlgSpa,pendiente EXT-B,contrato generalizado,F5 base flotante,dimensiones e invariantes
+B15,Articulaciones multidimensionales,CinEstArt,pendiente EXT-C,subespacios variables y sesgos propios,F5 generalizado,referencias independientes
+B16,Integracion sobre variedades,vMAR y GeoAlgSpa,pendiente auditoria,contrato integrador compatible,F5 generalizado,invariantes por etapa
+B17,Modelo preparado y cache,CinEstArt,condicionado,medir preparacion vs propagacion,CtrlMov y F5,latencias y memoria
+B18,Trayectoria temporal,PlanTray,diferido F9,referencias analiticas antes,F6 y F9,continuidad y limites
+B19,Optimizacion restringida,Opt,diferido segun necesidad,adelantar solo problema concreto,F5 restringido o F6,contratos KKT
+B20,Lazos y contacto,CinEstArt Opt DinDifMBody Contact Hybrid,fuera de F5-S,contratos separados,F7 y perfil generalizado,restricciones y eventos
+B21,Especificaciones originales,Plan Maestro,pendiente,recuperar SPEC04-06 D04 y SPEC03-07,certificacion general,ratificacion formal

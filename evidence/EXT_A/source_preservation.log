@@ -1,0 +1,21 @@
+20 original native sources, headers and tests byte-for-byte preserved (aggregate header extended only).
+include/vmar_cinestart/core.h
+include/vmar_cinestart/diagnostic.h
+include/vmar_cinestart/differential.h
+include/vmar_cinestart/fk.h
+include/vmar_cinestart/ik.h
+include/vmar_cinestart/inverse.h
+src/core.c
+src/diagnostic.c
+src/differential.c
+src/fk.c
+src/ik.c
+src/inverse.c
+src/joint.c
+tests/test_core.c
+tests/test_diagnostic.c
+tests/test_differential.c
+tests/test_fk.c
+tests/test_ik.c
+tests/test_inverse.c
+tests/test_joint.c

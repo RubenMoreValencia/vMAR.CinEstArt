@@ -1,0 +1,4 @@
+vmar_cin_motion2
+vmar_cin_point_acceleration
+vmar_cin_motion2_bridge
+vmar_cin_point_acceleration_bridge

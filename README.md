@@ -1,68 +1,75 @@
-# vMAR.CinEstArt 1.0.0
+# vMAR.CinEstArt 1.1.0 — Cinemática de sistemas articulados
 
-**Motor científico de cinemática de sistemas articulados**  
-Filosofía DSNeuralRNAS · Ecosistema vMAR · Rubén Alexander More Valencia
+**Motor científico C23 de la filosofía DSNeuralRNAS · Ecosistema vMAR**  
+Autor: Rubén Alexander More Valencia.
 
-[English](README.en.md) · [SPEC](docs/SPEC_CinEstArt_1.0.0.md) · [API/ABI](docs/API_ABI_1.0.0.md) · [Trazabilidad / Traceability](docs/TRAZABILIDAD_FINAL.csv) · [Evidence](evidence/STATUS.md) · [MIT](LICENSE)
+[English](README.en.md) · [Contrato EXT-A](docs/SPEC_MP_F4_EXT_A.md) · [API 1.1.0](docs/API_ABI_1.1.0.md) · [Evidencias](evidence/EXT_A/STATUS.md) · [MIT](LICENSE)
 
-**Estado:** MP-F4-Final HF1 validado tecnológicamente el 9 de diciembre de 2026 en macOS 15.7.9 Intel. Los tres gates C23, R y Python están aprobados. MP-F4-Final-DOC actualiza la documentación sin cambiar la versión matemática, los motores ni sus interfaces. No certifica las extensiones científicas pendientes ni crea un tag o GitHub Release.
+**Estado:** MP-F4-EXT-A validado el 9 de diciembre de 2026 en macOS Intel, con RDOC regenerado y R CMD check `Status: OK`. Esta distribución documenta el perfil implementado de raíz fija y articulaciones escalares. La publicación remota y la creación de etiquetas son decisiones del investigador.
 
-## 1. Propósito y arquitectura
-
-CinEstArt integra representación, configuración geométrica, movimiento diferencial, diagnóstico de movilidad y búsqueda local de configuraciones. Reutiliza [vMAR.NumAlg 1.2.0](https://github.com/RubenMoreValencia/vMAR.NumAlg) y [vMAR.GeoAlgSpa 1.0.0](https://github.com/RubenMoreValencia/vMAR.GeoAlgSpa), con un núcleo C23 único. R y Python son consumidores; los oráculos independientes no sustituyen los motores.
+## Arquitectura y capacidades
 
 ```mermaid
 flowchart TD
-    NA["vMAR.NumAlg 1.2.0"] --> GEO["vMAR.GeoAlgSpa 1.0.0"]
-    NA --> CIN["vMAR.CinEstArt 1.0.0"]
-    GEO --> CIN
-    CIN --> A["A · Topology"]
-    A --> B["B · Forward kinematics"]
-    B --> C["C · Differential kinematics"]
-    C --> D["D · Spectral diagnostics"]
-    D --> E["E · Inverse kinematics"]
-    CIN --> R["R · Native package"]
-    CIN --> P["Python · ctypes"]
-    CIN --> N["C23 · CMake"]
+    N[NumAlg 1.2.0] --> G[GeoAlgSpa 1.0.0]
+    N --> C[CinEstArt 1.1.0]
+    G --> C
+    C --> A[A-E: topología, poses, Jacobianos, diagnóstico e inversa]
+    C --> X[EXT-A: aceleraciones y sesgos]
+    A --> D[F5-S: consumidor dinámico previsto]
+    X --> D
+    C --> R[R: interfaz registrada]
+    C --> P[Python: ctypes]
 ```
 
-| Bloque | Capacidad científica |
+| Bloque | Capacidad |
 |---|---|
-| A | Topología de árboles, marcos, articulaciones fijas, revolutas y prismáticas |
-| B | Poses absolutas y relativas SE(3), acción sobre puntos |
-| C | Jacobianos cartesianos, corporales y espaciales; tangentes y velocidades |
-| D | SVD, rango, condicionamiento, pseudoinversa, proyectores y Tikhonov |
-| E | Cinemática inversa local, límites articulares, redundancia y exploración geométrica |
+| A | Árboles, marcos, articulaciones fijas, revolutas y prismáticas |
+| B | Cinemática directa, poses absolutas/relativas SE(3), acción sobre puntos |
+| C | Jacobianos de punto, corporales y espaciales, tangentes y velocidades |
+| D | SVD, rango, condicionamiento, pseudoinversa, Tikhonov y proyectores |
+| E | Cinemática inversa local, límites, postura secundaria y exploración geométrica |
+| EXT-A | Poses, twists corporales, derivadas de twists, sesgo y aceleración de puntos fijos |
 
-**Perfil implementado:** raíz fija, hasta 256 cuerpos, 255 coordenadas escalares, tareas de 1–6 componentes, 1–32 direcciones tangentes por llamada y 26 símbolos C23. Convenciones SI, radianes, rotaciones activas diestras y twists angular–lineal. El Jacobiano normalizado A = W_t J S_q separa escalas de tarea y articulares; el rango esperado es una hipótesis explícita del consumidor.
+Capacidad: 1–256 cuerpos, 0–255 coordenadas escalares, hasta 32 direcciones tangentes, tareas inversas de 1–6 componentes. Las 26 funciones C23 anteriores se mantienen; se añaden cuatro símbolos. El paquete CMake usa versión exacta 1.1.0. El código matemático A–E permanece intacto.
 
-## 2. Validación científica y tecnológica
+## Segundo orden y contrato consumidor F5-S
 
-| Entorno | Comprobaciones A–E | Evidencia |
+Para cada arista, sea `X_i = Ad(T_ip)` y `S_i` el subespacio de movimiento local. La propagación evalúa
+
+$$V_i=X_iV_p+S_iv_i$$
+
+$$A_i=X_iA_p+S_ia_i+\operatorname{ad}(V_i)S_iv_i,$$
+
+$$c_i=A_i(q,v,0).$$
+
+`A_i` es la derivada temporal de los componentes del twist corporal, no la aceleración cartesiana del origen. Para un punto local fijo `p`, con `V=[ω;u]` y `A=[α;b]`, la aceleración mundial es `R(b + ω×u + α×p + ω×(ω×p))`. Raíz fija: V=A=c=0. La gravedad no pertenece a CinEstArt.
+
+Se reutiliza GeoAlgSpa para transformaciones y álgebra espacial, y NumAlg para álgebra numérica. No se requiere NumPy ni R como motor de ejecución. Los oráculos nuevos usan Python estándar y base R; los contrastes históricos conservan sus dependencias de validación (incluido NumPy en D/E).
+
+## Validación reproducible registrada
+
+| Entorno | Comprobaciones acumulativas | Evidencia |
 |---|---:|---|
-| C23 Release | 93.889 | [7/7](evidence/Final_local_gates/cin-ctest.log) |
-| C23 ASan/UBSan | 93.889 | [7/7](evidence/Final_local_gates/san-ctest.log) |
-| Python | 230.553 | [PASS](evidence/Final_local_gates/python-final-pass.txt) · [4/4 pytest](evidence/Final_local_gates/python-pytest.log) |
-| RStudio | 199.600 | [PASS](evidence/Final_local_gates/R-final-pass.txt) · [R CMD check: Status OK](evidence/Final_local_gates/R-check.log) |
-| API C23 | 26 símbolos | [API](evidence/Final_local_gates/public-symbols.txt) |
-| Benchmark no lineal | 150/150 alcanzadas | [CSV](evidence/Final_local_gates/benchmark_nonlinear.csv) |
+| C23 | 98.607 por modalidad | [Release](evidence/EXT_A/local_gates/cin-ctest.log) y [ASan/UBSan](evidence/EXT_A/local_gates/san-ctest.log): 8/8 suites |
+| Python | 286.017 | [5/5 pytest](evidence/EXT_A/local_gates/python-pytest.log), [EXT-A 55.464](evidence/EXT_A/local_gates/python_EXT_A.log) |
+| R | 232.948 | [R CMD check OK](evidence/EXT_A/local_gates/R-check.log), [EXT-A 33.348](evidence/EXT_A/local_gates/R_EXT_A.log) |
+| ABI | 30 símbolos | [Registro](evidence/EXT_A/local_gates/public-symbols.txt) |
+| F5-S | PASS | [Torque de péndulo](evidence/EXT_A/local_gates/consumer_EXT_A.log) |
 
-**524.042 comprobaciones** = 93.889 Release + 230.553 Python + 199.600 R. Los sanitizadores repiten las comprobaciones nativas; los recuentos no representan muestras estadísticas independientes. Los conteos de oráculos completos se basan en los registros del investigador. Se publicaron recibos, logs seleccionados y benchmarks; no todos los CSV crudos de los oráculos.
+**617.572 verificaciones acumulativas** (una modalidad C23 + R + Python), no muestras estadísticas independientes. Las pruebas nuevas EXT-A suman 93.530. Los CSV nuevos de oráculos están incluidos ([Python](evidence/EXT_A/local_gates/python_EXT_A.csv), [R](evidence/EXT_A/local_gates/R_EXT_A.csv)); los conteos A–E proceden de los registros del investigador. R check se realizó sin manual ni viñetas; no equivale a certificación CRAN. Los [recibos](evidence/EXT_A/local_gates/) identifican las mismas bibliotecas instaladas. Las evidencias 1.0.0 en `evidence/Final_local_gates` son históricas.
 
-Las huellas [C23](evidence/Final_local_gates/installed.sha256), [R](evidence/Final_local_gates/R-installed.sha256) y [Python](evidence/Final_local_gates/python-installed.sha256) coinciden. R CMD check se ejecutó sin manual ni viñetas; no implica certificación CRAN. Se conservaron 21 archivos matemáticos nativos de 0.6.0 byte por byte ([registro](evidence/Final_math_source_preservation.log)).
+### Experimento analítico y rendimiento
 
-### Singularidad y calidad del movimiento
+En el caso 2R (L1=1,5 m; L2=1 m; q=(0,0), v=(1,2) rad/s, a=(0,0)), se obtiene velocidad del extremo (0; 4,5; 0) m/s, y aceleración (-10,5;0;0) m/s². El consumidor preliminar F5-S coincide con el torque analítico de 6,55631030088 N·m; no constituye una implementación completa de dinámica.
 
-En el mecanismo 2R de segmentos 1,5 m y 1 m, la configuración totalmente extendida tiene rango 1. La exploración controlada permite alcanzar (2, 0) desde (2,5; 0) en seis pasos aceptados, con un escape y residual normalizado aproximado de 2,04 × 10⁻¹¹ (escalas unitarias). El primer desplazamiento recupera posibilidades de movimiento; la regularización y la exploración son complementarias.
+El [benchmark EXT-A](evidence/EXT_A/local_gates/benchmark_EXT_A.csv) mide la llamada completa incluyendo empaquetado FFI, topología, cinemática directa, propagación y desempaquetado (20 repeticiones por condición). En macOS Intel, las medianas para 256 cuerpos fueron aproximadamente 20,657 ms (cadena) y 18,879 ms (árbol); p95 22,598 y 19,791 ms respectivamente. Los modelos difieren en número de articulaciones móviles; no atribuir la diferencia solo a topología. No se certifican plazos de tiempo real. Véase [análisis](evidence/EXT_A/STATUS.md).
 
-El oráculo E incluye 151 condiciones: 143 alcanzadas, 7 estancadas y 1 por límite de iteraciones. Las terminaciones no exitosas forman parte del banco de contraste. El [benchmark no lineal HF1](evidence/Final_local_gates/benchmark_nonlinear.csv) comprende cinco casos × tres estrategias × diez repeticiones: 150/150 objetivos alcanzados, máximo residual normalizado 4,95 × 10⁻¹⁰. No se afirma superioridad universal de una estrategia ni garantía de tiempo real. Las repeticiones miden rendimiento en esa plataforma.
+## Instalación desde fuentes y validación C23/CLion
 
-## 3. Instalación reproducible — C23 / CLion
-
-Requisitos: Git, Bash, CMake con soporte C23, compilador C23, Python 3 y shasum. Los scripts contemplan macOS y Linux; la validación integral de esta distribución corresponde a macOS Intel. Los commits de dependencia se fijan en [dependencies.lock](docs/dependencies.lock). Los gates verifican HEAD o los blobs de compilación, no cualquier revisión arbitraria. Ejecute en un directorio nuevo:
+Necesarios: Git, Bash, CMake, compilador con C23, Python 3 para el manifiesto, shasum. Usar un directorio nuevo. Las dependencias tienen revisiones fijadas ([lock](docs/dependencies.lock)). Los scripts contemplan macOS y Linux; la validación integral aquí documentada corresponde a macOS Intel.
 
 ```bash
-# In a new working directory:
 git clone https://github.com/RubenMoreValencia/vMAR.CinEstArt.git
 git clone https://github.com/RubenMoreValencia/vMAR.NumAlg.git
 git clone https://github.com/RubenMoreValencia/vMAR.GeoAlgSpa.git
@@ -72,114 +79,65 @@ cd vMAR.CinEstArt
 python3 scripts/manifest_final.py
 export NUMALG_SOURCE="$(cd ../vMAR.NumAlg && pwd)"
 export GEOALGSPA_SOURCE="$(cd ../vMAR.GeoAlgSpa && pwd)"
-# Validated macOS profile (omit on Linux):
+# En macOS Intel, para reproducir el perfil validado:
 # export MACOSX_DEPLOYMENT_TARGET=15.7
-bash scripts/validar_mpf4final_c23.sh deps
-bash scripts/validar_mpf4final_c23.sh native
+bash scripts/validar_mpf4exta_c23.sh deps
+bash scripts/validar_mpf4exta_c23.sh native
 ```
 
-En CLion, abrir la raíz y configurar Release con CMAKE_PREFIX_PATH apuntando a la ruta absoluta de `build-mpf4final/prefix`, BUILD_TESTING=ON y CIN_CORE_ONLY=OFF. No utilizar core-only como sustituto del motor completo. Reconstruir localmente regenera los recibos de ese entorno.
-
-### Consumidor C23 instalado
+CLion: abrir esta raíz, perfil Release, `CMAKE_PREFIX_PATH` apuntando a la ruta absoluta de `build-mpf4exta/prefix`, `BUILD_TESTING=ON`, `CIN_CORE_ONLY=OFF`. No usar los scripts históricos de 1.0.0 para validar 1.1.0. Los consumidores C23 se enlazan con `vmar::vmar_cinestart`; [ejemplo F5-S](examples/consumer_EXT_A.c).
 
 ```bash
-cmake -S examples -B build-consumer -DCMAKE_PREFIX_PATH="$PWD/build-mpf4final/prefix"
+cmake -S examples -B build-consumer -DCMAKE_PREFIX_PATH="$PWD/build-mpf4exta/prefix"
 cmake --build build-consumer
-./build-consumer/cin_consumer_E
+./build-consumer/cin_consumer_EXT_A
 ```
 
-El [consumidor E](examples/consumer_E.c) resuelve el ejemplo singular 2R y comprueba el residual y la exploración. Otros consumidores: [B](examples/consumer.c), [C](examples/consumer_C.c), [D](examples/consumer_D.c). Todos enlazan con `vmar::vmar_cinestart`.
+## RStudio — paquete vmar.cinestart
 
-## 4. RStudio — paquete vmar.cinestart
-
-Iniciar una sesión nueva en la raíz. El ejecutor realiza los oráculos, genera Rd y NAMESPACE mediante roxygen2, construye el paquete y ejecuta R CMD check. Solo Status: OK emite el recibo R. La biblioteca nativa debe estar instalada previamente.
+Desde la raíz y en una sesión nueva, tras el gate nativo:
 
 ```r
-# From the repository root, after the native gate:
-# install.packages(c("roxygen2", "testthat"))
-source("reference/run_in_RStudio_MP_F4_Final.R", encoding = "UTF-8")
-Sys.setenv(VMAR_CINESTART_PREFIX = normalizePath("build-mpf4final/prefix"))
-install.packages("build-mpf4final/vmar.cinestart_1.0.0.tar.gz",
-                 repos = NULL, type = "source")
-library(vmar.cinestart)
-cin_twist(1L, c(0, 0, 1), 0.5)
+# Si faltan herramientas de validación: install.packages(c("roxygen2", "testthat"))
+source("reference/run_in_RStudio_MP_F4_EXT_A.R", encoding="UTF-8")
+source("examples/example_EXT_A.R", encoding="UTF-8")
 ```
 
-Ejemplo de cinemática inversa 2R con API registrada:
+El ejecutor genera NAMESPACE/Rd, construye, comprueba e instala el paquete 1.1.0. La corrección RDOC regenera los dos documentos nuevos en staging. El ejemplo usa el namespace de la instalación comprobada. [Fuentes y documentación R](bindings/R/package/vmar.cinestart/).
 
-```r
-I <- as.double(diag(3))
-marcos <- c(1L, 2L, 3L)
-padres <- c(-1L, 0L, 1L)
-tipos <- c(0L, 1L, 1L)
-ejes <- rbind(c(0,0,0), c(0,0,1), c(0,0,1))
-home <- rbind(c(I,0,0,0,1,1), c(I,0,0,0,1,2),
-              c(I,1.5,0,0,2,3))
-r <- cin_inversa(marcos, padres, tipos, ejes, home,
-                 cuerpo=2L, mascara=3L, p=c(1,0,0),
-                 objetivo=c(2,0,0), q0=c(0,0),
-                 inferior=c(-3,-3), superior=c(3,3),
-                 escala_tarea=c(1,1), escala_articular=c(1,1),
-                 cfg=cin_config_inversa(2L, estrategia=2L))
-print(r[c("reason", "q", "final_norm", "escapes")])
-stopifnot(r$reason == "reached", r$final_norm <= 1e-9)
-cin_traza(r)
-```
+## Python — paquete vmar-cinestart
 
-`cin_traza` distingue el residual después del paso del diagnóstico anterior; la fila inicial no contiene diagnóstico. [Paquete y documentación](bindings/R/package/vmar.cinestart).
-
-## 5. Python — paquete vmar-cinestart
-
-Python ≥3.10. NumPy y pytest son herramientas de contraste. El gate instala el paquete en una ubicación aislada, ejecuta pytest y los oráculos.
+Python ≥3.10; los bindings usan solo la biblioteca estándar. Preparar el entorno de pruebas fuera del repositorio:
 
 ```bash
 python3 -m venv "$HOME/.venvs/cinestart"
 source "$HOME/.venvs/cinestart/bin/activate"
-python -m pip install "setuptools>=77" wheel numpy pytest
+python -m pip install 'setuptools>=77' wheel numpy pytest
 export PYTHON="$(command -v python)"
-bash scripts/validar_mpf4final_python.sh
-# Use the isolated, checked installation produced by the gate:
-export PYTHONPATH="$PWD/build-mpf4final/python-site"
+bash scripts/validar_mpf4exta_python.sh
+export PYTHONPATH="$PWD/build-mpf4exta/python-site"
 case "$(uname -s)" in
-  Darwin) export CINESTART_LIB="$PWD/build-mpf4final/prefix/lib/libvmar_cinestart.dylib";;
-  Linux) export CINESTART_LIB="$PWD/build-mpf4final/prefix/lib/libvmar_cinestart.so";;
+  Darwin) export CINESTART_LIB="$PWD/build-mpf4exta/prefix/lib/libvmar_cinestart.dylib";;
+  Linux) export CINESTART_LIB="$PWD/build-mpf4exta/prefix/lib/libvmar_cinestart.so";;
 esac
+"$PYTHON" examples/example_EXT_A.py
 ```
 
-En ese entorno:
+NumPy se instala aquí para reproducir regresiones históricas, no como dependencia del paquete. Para ejecutar únicamente el contraste nuevo sin NumPy:
 
-```python
-from vmar_cinestart import Engine
-from vmar_cinestart.inverse import config, ik
-
-engine = Engine()
-I = [1,0,0, 0,1,0, 0,0,1]
-frames, parents, kinds = [1,2,3], [-1,0,1], [0,1,1]
-axes = [[0,0,0], [0,0,1], [0,0,1]]
-home = [I + [0,0,0,1,1], I + [0,0,0,1,2], I + [1.5,0,0,2,3]]
-r = ik(engine, frames, parents, kinds, axes, home,
-       target=2, mask=3, point=[1,0,0], goal=[2,0,0], goal_R=I,
-       q0=[0,0], lower=[-3,-3], upper=[3,3],
-       task_scale=[1,1], joint_scale=[1,1], posture=[0,0],
-       cfg=config(expected=2, strategy=2))
-print(r["reason"], r["q"], r["final_norm"], r["escapes"])
-assert r["reason"] == "reached" and r["final_norm"] <= 1e-9
+```bash
+"$PYTHON" reference/oracle_motion2.py --lib "$CINESTART_LIB" \
+    --out build-mpf4exta/evidence/python_EXT_A.csv
 ```
 
-La máscara 3 selecciona x e y; los índices de cuerpo son base cero. Se espera `reached`, con q aproximadamente (0,50536; −1,31812) y residual ≤10⁻⁹; otra rama puede diferir según estrategia. Los ejemplos documentales siguen las firmas públicas y el consumidor validado; no se reejecutaron durante DOC.
+Tras ejecutar los tres gates, `bash scripts/consolidar_gates_exta.sh` promueve los documentos comprobados y registra las nuevas evidencias. No publica automáticamente.
 
-## 6. Investigación y reproducción
+## Documentación, alcance y continuidad
 
-- Cuadernos: [A](examples/CinEstArt_A.ipynb) · [B](examples/CinEstArt_B.ipynb) · [C](examples/CinEstArt_C.ipynb) · [D](examples/CinEstArt_D.ipynb) · [E](examples/CinEstArt_E.ipynb). Adaptar las rutas a la biblioteca 1.0.0 instalada.
-- [Oráculos independientes](reference/) y [benchmarks](benchmarks/).
-- [Benchmark lineal](evidence/Final_local_gates/benchmark_E.csv) y [no lineal](evidence/Final_local_gates/benchmark_nonlinear.csv).
-- [Estado y procedencia de evidencias](evidence/STATUS.md), [especificación](docs/SPEC_CinEstArt_1.0.0.md), [API/ABI](docs/API_ABI_1.0.0.md) y [trazabilidad](docs/TRAZABILIDAD_FINAL.csv).
-- Tras reproducir los tres gates, ejecutar `bash scripts/consolidar_gates_final.sh` para consolidar localmente los nuevos recibos y el manifiesto. No publica automáticamente.
+[Cuaderno EXT-A](examples/CinEstArt_EXT_A.ipynb) · [Oráculos](reference/) · [Benchmarks](benchmarks/) · [Contrato F5-S](docs/CONTRATO_CONSUMIDOR_MP_F5_EXT0.md) · [Matriz de brechas](docs/MATRIZ_BRECHAS_MP_F5_EXT0.csv) · [Historial 1.0.0](docs/historical_1.0.0/) · [API 1.0.0 histórica](docs/API_ABI_1.0.0.md).
 
-## 7. Alcance y límites
+El perfil actual tiene n_q=n_v, árbol acíclico y raíz fija. No implementa base flotante, articulaciones no escalares, lazos cerrados, dinámica, planificación temporal, contacto ni optimización restringida general. La cinemática inversa es local; el diagnóstico depende de escalas y rango esperado declarados. Las especificaciones históricas SPEC-04–06/D04 pendientes conservan su estado. No se declara certificada la generalidad aún no implementada.
 
-El perfil tiene n_q = n_v, raíz fija y árbol sin lazos. No incluye coordenadas generalizadas no escalares, base flotante, lazos cerrados, masas, fuerzas, dinámica, colisiones ni planificación global. La búsqueda inversa es local: estancamiento no demuestra inalcanzabilidad global. SO(3) utiliza el logaritmo principal y no es globalmente diferenciable en π. La regularización contextual no es metaaprendizaje. Los documentos rectores originales SPEC-04–06 y D04 no se recuperaron literalmente; la especificación consolidada no los sustituye. Su resolución formal sigue pendiente.
+Siguiente consumidor: **vMAR.DinDifMBody, perfil F5-S**. Dinámica y fuerzas pertenecen a ese motor; la integración diferencial a vMAR, la planificación temporal a PlanTray y el control a CtrlMov. Ampliar capacidades solo ante un consumidor científicamente justificado.
 
-## 8. Autoría, citación y licencia
-
-Rubén Alexander More Valencia · Filosofía DSNeuralRNAS. Consultar [CITATION.cff](CITATION.cff), [CHANGELOG](CHANGELOG.md) y [licencia MIT](LICENSE). Citar la revisión concreta del repositorio, las revisiones de dependencias y el protocolo experimental utilizado.
+Autor: Rubén Alexander More Valencia. [CITATION.cff](CITATION.cff) · [CHANGELOG](CHANGELOG.md) · [Licencia MIT](LICENSE). Citar revisión concreta del repositorio, dependencias y protocolo experimental.

@@ -19,4 +19,5 @@ void vmar_cin_pose_bridge(int *kind,double *axis,double *q,double *home,int *fra
 #include "diagnostic.h"
 #include "inverse.h"
 #include "ik.h"
+#include "second_order.h"
 #endif

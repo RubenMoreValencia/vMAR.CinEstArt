@@ -1,0 +1,13 @@
+                    
+                     TRUE
+  A_minus_bias        210
+  acceleration       4230
+  analytic              3
+  bias               4230
+  bias_identity      4230
+  point_acceleration 2115
+  point_bias         2115
+  point_velocity     2115
+  pose               9870
+  velocity           4230
+EXT-A R independent native oracle: 33348 / 33348 PASS

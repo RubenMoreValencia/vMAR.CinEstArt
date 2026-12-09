@@ -1,0 +1,8 @@
+EXT-A reference only: 3126/3126 PASS; 19 models; max_abs_error=1.0000086e-06 (finite difference comparison); stdlib only.
+Clang C2x strict syntax: second_order.c, test_second_order.c, consumer_EXT_A.c PASS (real NumAlg headers and declaration-only Geo subset; no Geo linked).
+NumAlg: Git HEAD 695af3e311f42e9b931d9541d01bc447bd61f5cf
+NumAlg: 31 pinned build-input blobs PASS (not a full-tree certification)
+NumAlg build installation PASS
+MP-F4-A core: 181 checks PASS; 1/1 CTest
+Scratch assembly transformations PASS; 294 manifest entries; no receipts fabricated. Production guard rejects missing receipts.
+Python 1.1.0 installation/import, Requires-Dist empty, NumPy not loaded: PASS (no native call)

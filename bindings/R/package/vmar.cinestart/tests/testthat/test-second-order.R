@@ -1,0 +1,11 @@
+test_that("body acceleration and point bias use native EXT-A", {
+ I<-as.double(diag(3)); f<-1:3; par<-c(-1L,0L,1L); k<-c(0L,1L,1L)
+ ax<-rbind(c(0,0,0),c(0,0,1),c(0,0,1))
+ h<-rbind(c(I,0,0,0,1,1),c(I,0,0,0,1,2),c(I,1.5,0,0,2,3))
+ r<-cin_movimiento2(f,par,k,ax,h,c(0,0),c(1,2),c(.4,-.7))
+ p<-cin_aceleracion_punto(r$pose[3,],r$velocity[3,],r$acceleration[3,],c(1,0,0))
+ expect_equal(p$velocity,c(0,4.5,0),tolerance=1e-10)
+ expect_equal(p$acceleration,c(-10.5,.3,0),tolerance=1e-10)
+ expect_equal(r$bias,cin_movimiento2(f,par,k,ax,h,c(0,0),c(1,2),c(0,0))$acceleration,tolerance=1e-10)
+ expect_error(cin_movimiento2(f,par,k,ax,h,c(0,0),c(1,NaN),c(0,0)),"CinEstArt")
+})

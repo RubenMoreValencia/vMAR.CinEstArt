@@ -1,0 +1,1 @@
+User-reported macOS reproduction, 2026-12-09: EXT-0 independent reference: 3541/3541 vector comparisons PASS; 19128 scalar components; max_abs_error=8.3932861e-14; NumPy=2.5.5; reference only, not native validation

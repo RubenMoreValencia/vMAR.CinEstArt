@@ -1,3 +1,11 @@
+# 1.1.0 — MP-F4-EXT-A RDOC (2026-12-09)
+
+- Add second-order body kinematics, bias and fixed-point acceleration for F5-S. Four additive symbols; 26 previous symbols preserved. No new external runtime mathematical dependency.
+- Native 8/8 suites per modality; 98,607 checks per modality, 30 symbols and five installed consumers. F5-S pendulum preflight PASS.
+- Python 286,017 oracle checks, 5/5 pytest; R 232,948 checks, R CMD check Status: OK. RDOC regenerates the two new help files.
+- Preserve 1.0.0 historical evidence; record 1.1.0 raw second-order oracles and full-call benchmark. Bilingual documentation and clean publication tree. No automatic remote changes or release tag.
+- Scope remains fixed-root scalar joints; general nq!=nv and original governing specifications remain pending.
+
 # Changelog
 
 ## 1.0.0 — MP-F4-Final-DOC (2026-12-09)
