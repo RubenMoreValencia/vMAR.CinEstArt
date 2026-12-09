@@ -1,0 +1,16 @@
+#include <vmar_cinestart/inverse.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int count;static void check(int ok,const char *s){count++;if(!ok){fprintf(stderr,"inverse failure: %s\n",s);exit(1);}}
+static vmar_cin_status planar(void *ctx,const double *q,double *e,double *j){double *g=ctx,a=q[0],b=q[0]+q[1];e[0]=g[0]-1.5*cos(a)-cos(b);e[1]=g[1]-1.5*sin(a)-sin(b);if(j){j[0]=-1.5*sin(a)-sin(b);j[1]=-sin(b);j[2]=1.5*cos(a)+cos(b);j[3]=cos(b);}return VMAR_CIN_OK;}
+static vmar_cin_status linear(void *ctx,const double *q,double *e,double *j){(void)ctx;e[0]=1.-q[0]-q[1];if(j)j[0]=j[1]=1;return VMAR_CIN_OK;}
+static vmar_cin_status zero(void *ctx,const double *q,double *e,double *j){(void)q;(void)j;e[0]=*(double*)ctx;return VMAR_CIN_OK;}
+static void solve(double *target,double *q,double *cfg,int term,int esc){double l[2]={-6.3,-6.3},u[2]={6.3,6.3},sc[2]={1,1},post[2]={0,0};size_t cap=vmar_cin_inverse_size(2,2,(size_t)cfg[1]);double *o=malloc(cap*sizeof(double));int na;check(vmar_cin_inverse(2,2,planar,target,q,l,u,sc,sc,post,cfg,o,cap,&na)==0,"solver status");check(o[0]==term,"termination");check(o[4]<=o[3],"decrease");if(esc>=0)check((o[10]>0)==esc,"escape");if(term==0){double e[2];planar(target,o+12,e,NULL);check(hypot(e[0],e[1])<=cfg[9],"independent residual");}double *t=o+16;for(size_t i=1;i<=(size_t)o[1];i++){check(t[8*i+1]<t[8*(i-1)+1],"monotone trace");check(t[8*i+2]<=cfg[11]+1e-12,"bounded step");}free(o);}
+int main(void){double cfg[14]={0,150,20,2,1e-12,1e-10,1e-3,.001,.1,1e-9,1e-13,.5,0,.3},q[2]={.3,.7},g[2]={1.2,1.1};for(int i=0;i<3;i++){cfg[0]=i;solve(g,q,cfg,0,0);}double sing[2]={0,0},radial[2]={2,0};cfg[0]=0;cfg[13]=0;solve(radial,sing,cfg,1,0);cfg[13]=.3;solve(radial,sing,cfg,0,1);cfg[0]=2;solve(radial,sing,cfg,0,1);
+ double outside[2]={3,0};solve(outside,sing,cfg,1,0);double l[2]={0,0},u[2]={.2,2},sc[2]={1,1},p[2]={0,0};cfg[3]=1;cfg[12]=.1;size_t cap=vmar_cin_inverse_size(1,2,150);double *o=malloc(cap*sizeof(double));int na;check(vmar_cin_inverse(1,2,linear,NULL,sing,l,u,sc,sc,p,cfg,o,cap,&na)==0,"bound status");check(o[0]==0&&o[12]<=.2&&fabs(o[12]+o[13]-1)<1e-9,"bound target");u[1]=.2;check(vmar_cin_inverse(1,2,linear,NULL,sing,l,u,sc,sc,p,cfg,o,cap,&na)==0&&o[0]==1&&fabs(o[4]-.6)<1e-9,"bound stalled");o[0]=123;check(vmar_cin_inverse(1,2,linear,NULL,sing,l,u,sc,sc,p,cfg,o,cap-1,&na)==VMAR_CIN_CAPACITY&&o[0]==123,"atomic cap");free(o);
+ /* Redundant linear task: same target but alternate internal posture. */
+ cfg[3]=1;cfg[0]=0;cfg[12]=0;cfg[11]=2;
+ l[0]=l[1]=-2;u[0]=u[1]=2;p[0]=1;p[1]=-1;
+ cap=vmar_cin_inverse_size(1,2,150);o=malloc(cap*sizeof(double));check(vmar_cin_inverse(1,2,linear,NULL,sing,l,u,sc,sc,p,cfg,o,cap,&na)==0&&o[0]==0,"redundancy baseline");double base=o[12];cfg[12]=.5;check(vmar_cin_inverse(1,2,linear,NULL,sing,l,u,sc,sc,p,cfg,o,cap,&na)==0&&o[0]==0,"redundancy posture");check(fabs(o[12]+o[13]-1)<1e-9&&fabs(o[12]-base)>.1,"different posture same goal");free(o);cfg[3]=0;double v=1,one=1;cap=vmar_cin_inverse_size(1,0,150);o=malloc(cap*sizeof(double));check(vmar_cin_inverse(1,0,zero,&v,NULL,NULL,NULL,&one,NULL,NULL,cfg,o,cap,&na)==0&&o[0]==1,"fixed stall");v=0;check(vmar_cin_inverse(1,0,zero,&v,NULL,NULL,NULL,&one,NULL,NULL,cfg,o,cap,&na)==0&&o[0]==0,"fixed reached");free(o);printf("MP-F4-E inverse: %d checks PASS\n",count);}

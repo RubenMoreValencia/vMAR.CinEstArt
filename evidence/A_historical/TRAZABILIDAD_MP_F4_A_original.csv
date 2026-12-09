@@ -1,0 +1,10 @@
+id_local,requisito,contrato,dependencia,nueva_responsabilidad,API,interfaz,experimento,evidencia,estado
+CA-A01,Marcos y cuerpos,CT05 marco no nulo y único,GeoAlgSpa convención,Identidad y relación padre-hijo,vmar_cin_topology,C/R/Python,E-A01/02,core_release.log;python_core.csv,PASS núcleo
+CA-A02,Árbol raíz fija,D04 síntesis árbol primero,Ninguna,Validación de conectividad y ciclos,vmar_cin_topology,C/R/Python,E-A01/02,core_release.log;python_core.csv,PASS núcleo
+CA-A03,Configuración generalizada,nq y nv separados,Ninguna,Offsets y dimensiones,vmar_cin_topology,C/R/Python,E-A01/02,core_release.log;python_core.csv,PASS escalares
+CA-A04,Eje articular unitario,CT05/06 radianes y SI,NumAlg norma y escala,Twist local de junta,vmar_cin_joint_twist,C/R/Python,E-A01/02,core_release.log;python_core.csv,PASS núcleo
+CA-A05,Pose fija/revoluta/prismática,T_PC(q)=H exp(qS),GeoAlgSpa exp y compose;NumAlg twist,Composición relativa,vmar_cin_joint_pose,C/R/Python,E-A03,full_configure.log,Pendiente integración
+CA-A06,Cinemática directa árbol,CT05 continuidad,GeoAlgSpa compose,Recorrido y pose absoluta,Pendiente,B,2R/3R/ramas,Pendiente,No implementado
+CA-A07,Jacobiano y velocidades,CT06 angular-lineal;Jq=Jgeom B,GeoAlgSpa chain;NumAlg GEMM/AD,Mapa articular,Pendiente,C,FD y AD,Pendiente,No implementado
+CA-A08,Diagnóstico,Unidades y rango,NumAlg SVD/regularización,Diagnóstico cinemático,Pendiente,D,Configuraciones singulares,Pendiente,No implementado
+CA-A09,Inversa,Factibilidad y convergencia,NumAlg;Opt según alcance,Búsqueda articular,Pendiente,E,Objetivos múltiples,Pendiente,No implementado

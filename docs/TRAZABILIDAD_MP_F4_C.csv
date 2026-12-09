@@ -1,0 +1,17 @@
+id_local,capacidad,funcion,dependencia,experimento,evidencia,estado
+C-01,Subespacio articular escalar,vmar_cin_joint_twist,NumAlg,E-C01,test_differential,preparado
+C-02,Jacobiano de punto,vmar_cin_jacobians,GeoAlgSpa NA-AD-01 GEMM,E-C01 E-C07,test_differential y oracle_diff,referencia independiente PASS; nativo pendiente
+C-03,Jacobiano corporal,vmar_cin_jacobians,GeoAlgSpa adjunto,E-C02 E-C03,oracle_diff y runner R,referencia independiente PASS; nativo pendiente
+C-04,Jacobiano espacial,vmar_cin_jacobians,GeoAlgSpa adjunto,E-C03,oracle_diff y runner R,referencia independiente PASS; nativo pendiente
+C-05,Velocidades recursivas,vmar_cin_velocities,GeoAlgSpa NumAlg AXPY,E-C04 E-C05,test_differential y oracle_diff,preparado
+C-06,Propagacion multidireccional,vmar_cin_tangents,NumAlg GEMM,E-C06 E-C07,test_differential y oracle_diff,preparado
+C-07,Comparacion composicion cadena,vmar_cin_jacobians,GeoAlgSpa chain_jacobian chain_tangents GEMM,E-C07,test_differential,preparado
+C-08,FD paso y sensibilidad,jac_ref fd_twist,Referencia independiente,E-C12,C_fd_step_reference.csv,PASS referencia
+C-09,Cadenas extensas y ramas,vmar_cin_jacobians vmar_cin_velocities,FK A+B,E-C05 E-C06,test_differential y oracle_diff,referencia independiente PASS; nativo pendiente
+C-10,Rechazos y atomicidad,vmar_cin_diff_flat,contratos A+B+C,E-C08 E-C09,test_differential,preparado
+C-11,Interoperabilidad,vmar_cin_diff_flat vmar_cin_diff_bridge,R Python,E-C10,runner C y oracle_diff,preparado
+C-12,Regresion A+B,14 simbolos preservados,NumAlg GeoAlgSpa,E-C10,source preservation y CTest,A core PASS local; acumulativo pendiente
+C-13,Consumidor instalado,cin_consumer_C,CMake,E-C10,consumer_C.c,preparado
+C-14,Escalabilidad temporal,benchmark differential,FFI,E-C11,benchmarks/differential.py,pendiente
+C-15,Dimension nq distinta de nv,N(q),perfil futuro,fuera de alcance,especificacion,pendiente de ampliacion
+C-16,Aceleraciones y Jdot,perfil futuro,perfil futuro,fuera de alcance,especificacion,pendiente de alcance

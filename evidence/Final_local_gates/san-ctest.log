@@ -1,0 +1,66 @@
+Internal ctest changing into directory: /Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize
+UpdateCTestConfiguration  from :/Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize/DartConfiguration.tcl
+Parse Config file:/Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize/DartConfiguration.tcl
+Parse Config file:/Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize/DartConfiguration.tcl
+Test project /Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: core
+
+1: Test command: /Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize/test_core
+1: Test timeout computed to be: 1500
+1: MP-F4-A core: 181 checks PASS
+1/7 Test #1: core .............................   Passed    1.09 sec
+test 2
+    Start 2: joint
+
+2: Test command: /Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize/test_joint
+2: Test timeout computed to be: 1500
+2: MP-F4-A joint oracle PASS
+2: 535 checks
+2/7 Test #2: joint ............................   Passed    0.36 sec
+test 3
+    Start 3: fk
+
+3: Test command: /Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize/test_fk
+3: Test timeout computed to be: 1500
+3: MP-F4-B FK: 18330 checks PASS
+3/7 Test #3: fk ...............................   Passed    0.54 sec
+test 4
+    Start 4: differential
+
+4: Test command: /Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize/test_differential
+4: Test timeout computed to be: 1500
+4: MP-F4-C differential: 74321 checks PASS
+4/7 Test #4: differential .....................   Passed    0.79 sec
+test 5
+    Start 5: diagnostic
+
+5: Test command: /Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize/test_diagnostic
+5: Test timeout computed to be: 1500
+5: MP-F4-D diagnostic: 325 checks PASS
+5/7 Test #5: diagnostic .......................   Passed    0.36 sec
+test 6
+    Start 6: inverse
+
+6: Test command: /Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize/test_inverse
+6: Test timeout computed to be: 1500
+6: MP-F4-E inverse: 102 checks PASS
+6/7 Test #6: inverse ..........................   Passed    0.40 sec
+test 7
+    Start 7: ik
+
+7: Test command: /Users/rubenmorevalencia/Downloads/vMAR.CinEstArt/build-mpf4final/sanitize/test_ik
+7: Test timeout computed to be: 1500
+7: MP-F4-E integrated IK: 95 checks PASS
+7/7 Test #7: ik ...............................   Passed    0.40 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   3.96 sec

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "vmar-cinestart"
+version = "1.0.0"
+requires-python = ">=3.10"
+description = "Native binding for vMAR.CinEstArt 1.0.0 release candidate"
+
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Rubén Alexander More Valencia"}]
+[tool.setuptools.packages.find]
+include = ["vmar_cinestart*"]

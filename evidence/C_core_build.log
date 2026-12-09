@@ -1,0 +1,6 @@
+[ 25%] Building C object CMakeFiles/vmar_cinestart_core.dir/src/core.c.o
+[ 50%] Linking C shared library libvmar_cinestart_core.so
+[ 50%] Built target vmar_cinestart_core
+[ 75%] Building C object CMakeFiles/test_core.dir/tests/test_core.c.o
+[100%] Linking C executable test_core
+[100%] Built target test_core

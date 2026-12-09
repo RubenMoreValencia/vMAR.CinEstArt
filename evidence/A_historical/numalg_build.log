@@ -1,0 +1,51 @@
+-- The C compiler identification is Clang 17.0.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/local/swift/usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/cin-na-build
+[  5%] Building C object CMakeFiles/vmar_numalg.dir/src/numalg.c.o
+[ 11%] Building C object CMakeFiles/vmar_numalg.dir/src/exact.c.o
+[ 17%] Building C object CMakeFiles/vmar_numalg.dir/src/linear.c.o
+[ 23%] Building C object CMakeFiles/vmar_numalg.dir/src/spectral.c.o
+[ 29%] Building C object CMakeFiles/vmar_numalg.dir/src/ffi.c.o
+[ 35%] Building C object CMakeFiles/vmar_numalg.dir/src/differential.c.o
+[ 41%] Linking C shared library libvmar_numalg.so
+[ 41%] Built target vmar_numalg
+[ 47%] Building C object CMakeFiles/numalg_bench.dir/benchmarks/bench.c.o
+[ 52%] Building C object CMakeFiles/numalg_bench_B.dir/benchmarks/bench_linear.c.o
+[ 58%] Building C object CMakeFiles/numalg_adversarial.dir/benchmarks/adversarial.c.o
+[ 64%] Building C object CMakeFiles/numalg_hilbert.dir/benchmarks/hilbert.c.o
+[ 70%] Linking C executable numalg_adversarial
+[ 76%] Linking C executable numalg_hilbert
+[ 76%] Built target numalg_adversarial
+[ 76%] Built target numalg_hilbert
+[ 82%] Building C object CMakeFiles/numalg_bench_C.dir/benchmarks/bench_spectral.c.o
+[ 88%] Linking C executable numalg_bench
+[ 88%] Built target numalg_bench
+[ 94%] Linking C executable numalg_bench_B
+[ 94%] Built target numalg_bench_B
+[100%] Linking C executable numalg_bench_C
+[100%] Built target numalg_bench_C
+-- Install configuration: "Release"
+-- Installing: /tmp/cin-prefix/lib/libvmar_numalg.so
+-- Installing: /tmp/cin-prefix/include
+-- Installing: /tmp/cin-prefix/include/vmar_numalg
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/spectral.h
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/matrix.h
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/differential.h
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/ffi.h
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/types.h
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/workspace.h
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/status.h
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/linear.h
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/factorization.h
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/numalg.h
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/diagnostics.h
+-- Installing: /tmp/cin-prefix/include/vmar_numalg/vector.h
+-- Installing: /tmp/cin-prefix/lib/cmake/vmar_numalg/vmar_numalgTargets.cmake
+-- Installing: /tmp/cin-prefix/lib/cmake/vmar_numalg/vmar_numalgTargets-release.cmake
+-- Installing: /tmp/cin-prefix/lib/cmake/vmar_numalg/vmar_numalgConfig.cmake

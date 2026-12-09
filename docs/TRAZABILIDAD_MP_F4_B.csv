@@ -1,0 +1,9 @@
+id_local,requisito,contrato,dependencia,implementacion,experimento,estado
+CA-B01,Pose absoluta,CT05 composición padre hijo,GeoAlgSpa compose + A joint_pose,vmar_cin_fk,E-B01/03/04,Implementado; ejecución nativa B pendiente
+CA-B02,Árbol ramificado y cadenas extensas,Raíz única y orden topológico A,NumAlg indirecto + GeoAlgSpa compose,vmar_cin_fk,E-B01/02/03/04,Implementado; referencia independiente PASS
+CA-B03,Base y marco herramienta,T_Wr o identidad; herramienta fija/punto,GeoAlgSpa identity/compose/apply,vmar_cin_fk; vmar_cin_point,E-B01/03/04,Implementado; ejecución nativa pendiente
+CA-B04,Transformación entre cuerpos,T_AB=inverse(T_WA)*T_WB,GeoAlgSpa inverse/compose,vmar_cin_relative,E-B01/03/04,Implementado; ejecución nativa pendiente
+CA-B05,Interoperabilidad,14 doubles por pose; índices cero basados,C23,vmar_cin_fk_flat y bridges,E-B02/03/04,Preparado; ejecución nativa pendiente
+CA-B06,Regresión A,Conservar firmas y fuentes,NumAlg + GeoAlgSpa,7 símbolos A requeridos,E-B05,181 C y 2184 Python núcleo PASS aquí; A completa reportada por usuario
+CA-B07,Atomicidad y diagnósticos,No escribir salida en fallo,Estados A/Geo,vmar_cin_fk,E-B02/03/04,Preparado; ejecución nativa pendiente
+CA-B08,Evaluación por configuraciones,Atomicidad por llamada,GeoAlgSpa compose,Iteración explícita de consumidor,E-B01/03/04,Preparado; no hay batch transaccional

@@ -1,0 +1,13 @@
+ID,capacidad,evidencia,estado
+D01,SVD económica y formas,tests/test_diagnostic.c;reference/oracle_diagnostic.py,PASS aislado
+D02,2R regular singular y próximo,reference/oracle_diagnostic.py;reference/study_diagnostic.py,PASS aislado
+D03,Expectativa estructural y déficit,tests/test_diagnostic.c;reference/oracle_diagnostic.py,PASS aislado
+D04,Umbral rango,reference/oracle_diagnostic.py,PASS aislado
+D05,Reconstrucción ortogonalidad,reference/oracle_diagnostic.py,PASS aislado
+D06,Pseudoinversa truncada Penrose,reference/oracle_diagnostic.py,PASS aislado
+D07,Proyectores y acciones,reference/oracle_diagnostic.py,PASS aislado
+D08,Tikhonov y barrido lambda,evidence/D_regularization_isolated.csv,PASS ejecución aislada
+D09,Unidades normalizadas,reference/oracle_diagnostic.py,PASS aislado
+D10,Contratos memoria y sanitizer,tests/test_diagnostic.c;reference/oracle_diagnostic.py,PASS aislado
+D11,Integración C→D,examples/consumer_D.c;reference/oracle_diagnostic.py --full;reference/run_in_RStudio_MP_F4_D.R,PENDIENTE macOS
+D12,Escala de tarea y articulaciones,benchmarks/diagnostic.py; evidence/D_benchmark_isolated.csv,Ejecutado Linux aislado; macOS pendiente

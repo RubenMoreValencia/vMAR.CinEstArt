@@ -1,0 +1,19 @@
+Package: vmar.cinestart
+Type: Package
+Title: Kinematics of Articulated Systems with vMAR
+Version: 1.0.0
+Authors@R: person("Rubén Alexander", "More Valencia", role = c("aut", "cre", "cph"), email = "rmorev@unp.edu.pe")
+Description: Registered native interface to the separately installed vMAR.CinEstArt
+    C23 library for topology, forward and differential kinematics, spectral
+    diagnostics and local inverse kinematics. No numerical fallback.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: stats
+Suggests: testthat (>= 3.0.0), roxygen2
+Config/testthat/edition: 3
+SystemRequirements: vMAR.CinEstArt 1.0.0 installed with CMake, vMAR.NumAlg 1.2.0,
+    vMAR.GeoAlgSpa 1.0.0; macOS or Linux; VMAR_CINESTART_PREFIX
+NeedsCompilation: yes
+RoxygenNote: 7.3.2
+Config/roxygen2/version: 8.1.1

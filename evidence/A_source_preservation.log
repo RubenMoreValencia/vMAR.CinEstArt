@@ -1,0 +1,5 @@
+src/core.c: identical
+src/joint.c: identical
+tests/test_core.c: identical
+tests/test_joint.c: identical
+include/vmar_cinestart/core.h: identical

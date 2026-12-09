@@ -1,0 +1,2 @@
+Python MP-F4-E isolated analytic callback: 3197/3197 PASS; cases=151
+termination counts: {'reached': 143, 'stalled': 7, 'iteration_limit': 1}

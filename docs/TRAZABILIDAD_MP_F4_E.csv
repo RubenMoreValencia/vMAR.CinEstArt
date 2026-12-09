@@ -1,0 +1,13 @@
+id,capacidad,implementacion,evidencia,estado
+E01,2R y estrategias,inverse.c;ik.c,test_inverse.c;oracle_inverse.py,aislado PASS/full pendiente
+E02,Soluciones múltiples,inverse.c,oracle_inverse.py,aislado PASS
+E03,Objetivo exterior,inverse.c,oracle_inverse.py,aislado PASS
+E04,Singularidad y escape,inverse.c,oracle_inverse.py;study_inverse.py,aislado PASS
+E05,Orientación SO3 y pose,ik.c,test_ik.c;oráculos R/Python,sintaxis PASS/full pendiente
+E06,Redundancia e intención secundaria,inverse.c,test_inverse.c,aislado PASS
+E07,Restricciones de caja,inverse.c,test_inverse.c;oracle_inverse.py,aislado PASS
+E08,Regularización contextual,inverse.c,study_inverse.py,aislado ejecutado
+E09,Terminación y capacidad,inverse.c,test_inverse.c;oracle_inverse.py,aislado PASS
+E10,Regresión y consumidor,CMakeLists.txt;consumer_E.c,validar_mpf4e_c23.sh,pendiente macOS
+E11,Rendimiento integral,benchmarks/inverse.py,benchmark_E.csv,pendiente macOS
+E12,Interoperabilidad,bindings/R/inverse.R;bindings/python/vmar_cinestart/inverse.py,run_in_RStudio_MP_F4_E.R;oracle_inverse.py,pendiente full

@@ -1,0 +1,7 @@
+Reported by researcher (console, not local execution; underlying CSV not provided):
+libvmar_numalg.dylib: OK
+libvmar_geoalgspa.dylib: OK
+libvmar_cinestart.dylib: OK
+HF2-R | R dynlib.ext: .so
+R independent pose oracle: 1464 / 1464 PASS
+Evidence on researcher's macOS: evidence/R-20261208-222844

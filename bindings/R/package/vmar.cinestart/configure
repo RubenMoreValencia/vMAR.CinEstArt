@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+prefix=${VMAR_CINESTART_PREFIX:?Set VMAR_CINESTART_PREFIX to the installed CMake prefix}
+case "$prefix" in *[!a-zA-Z0-9_./-]*) echo "Use a prefix without spaces or shell metacharacters" >&2; exit 1;; esac
+case "$(uname -s)" in Darwin) ext=dylib;; Linux) ext=so;; *) echo "Unsupported platform" >&2; exit 1;; esac
+test -f "$prefix/include/vmar_cinestart/cinestart.h"
+test -f "$prefix/lib/libvmar_cinestart.$ext"
+grep -Eq 'PACKAGE_VERSION "1\.0\.0"' "$prefix/lib/cmake/vmar_cinestart/vmar_cinestartConfigVersion.cmake" || { echo "Expected CinEstArt 1.0.0" >&2; exit 1; }
+# Match the minimum deployment target of the actual installed dependencies.
+# Darwin clang must see the same explicit target at compile and link time.
+macflags=
+if [ "$ext" = dylib ]; then
+  targets=$(
+    for name in numalg geoalgspa cinestart; do
+      info=$(otool -l "$prefix/lib/libvmar_$name.dylib") || exit 1
+      printf '%s\n' "$info" | awk '
+        $1=="cmd" { kind=$2 }
+        kind=="LC_BUILD_VERSION" && $1=="minos" {print $2; found=1}
+        kind=="LC_VERSION_MIN_MACOSX" && $1=="version" {print $2; found=1}
+        END {if (!found) exit 1}' || exit 1
+    done
+  ) || { echo "Cannot inspect installed dylibs" >&2; exit 1; }
+  target=$(printf '%s\n' "$targets" | awk -F. '
+    /^[0-9]+\.[0-9]+(\.[0-9]+)?$/ {
+      v=$1*1000000+$2*1000+$3
+      if (!found || v>max) {max=v; best=$0; found=1}
+    }
+    END {if (!found) exit 1; print best}') || {
+      echo "Cannot determine installed dylib deployment target" >&2; exit 1;
+    }
+  macflags="-mmacosx-version-min=$target"
+  echo "CinEstArt R HF1: macOS deployment target $target"
+fi
+cat > src/Makevars <<EOF
+PKG_CPPFLAGS = -I$prefix/include
+PKG_CFLAGS = $macflags
+PKG_LIBS = $macflags -L$prefix/lib -lvmar_cinestart -Wl,-rpath,$prefix/lib
+EOF

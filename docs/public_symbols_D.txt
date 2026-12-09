@@ -1,0 +1,3 @@
+vmar_cin_diagnostic_size
+vmar_cin_diagnostic
+vmar_cin_diagnostic_bridge

@@ -1,0 +1,22 @@
+# Local builds and execution evidence (historical evidence stays tracked)
+/build*/
+/cmake-build-*/
+/.idea/
+/.DS_Store
+**/.DS_Store
+**/__pycache__/
+**/.pytest_cache/
+**/*.egg-info/
+**/*.o
+**/*.so
+**/*.dylib
+**/*.dll
+**/src/Makevars
+**/.Rhistory
+**/.RData
+**/.Rproj.user/
+/evidence/R-20*/
+/evidence/R-B-20*/
+/evidence/R-C-20*/
+/evidence/R-D-20*/
+/evidence/R-E-20*/

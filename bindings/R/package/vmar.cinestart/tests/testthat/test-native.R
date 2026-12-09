@@ -1,0 +1,27 @@
+test_that("topología y twist registrados", {
+  x <- cin_topologia(c(1L,2L),c(-1L,0L),c(0L,1L))
+  expect_equal(x$nq,1L); expect_equal(x$nv,1L)
+  expect_equal(cin_twist(1L,c(0,0,1),.5),c(0,0,.5,0,0,0))
+  expect_error(cin_twist(1L,c(0,0,2),.5))
+})
+test_that("cadena 2R acumulativa B C D E", {
+  I <- as.double(diag(3)); f <- 1:3; par <- c(-1L,0L,1L); k <- c(0L,1L,1L)
+  a <- rbind(c(0,0,0),c(0,0,1),c(0,0,1)); h <- rbind(c(I,0,0,0,1,1),c(I,0,0,0,1,2),c(I,1.5,0,0,2,3))
+  q <- c(.2,.5); p <- c(1,0,0)
+  xyz <- c(1.5*cos(q[1])+cos(sum(q)),1.5*sin(q[1])+sin(sum(q)),0)
+  poses <- cin_fk(f,par,k,a,h,q)
+  expect_equal(cin_punto(poses[3,],p),xyz,tolerance=1e-10)
+  J <- cin_jacobianos(f,par,k,a,h,q,2L,p)
+  expect_equal(dim(J),c(15L,2L)); expect_equal(J[1:2,],rbind(c(-xyz[2],-sin(sum(q))),c(xyz[1],cos(sum(q)))),tolerance=1e-10)
+  D <- cin_diagnostico(J[1:2,],c(1,1),c(1,1),2,c(0,0),c(1,0))
+  expect_equal(D$rank,2); expect_equal(D$task_projector,diag(2),tolerance=1e-9)
+  r <- cin_inversa(f,par,k,a,h,2L,3L,p,c(2,0,0),q0=c(0,0),inferior=c(-3,-3),superior=c(3,3),escala_tarea=c(1,1),escala_articular=c(1,1),cfg=cin_config_inversa(2))
+  expect_identical(r$reason,"reached"); expect_lt(r$final_norm,1e-9); expect_gt(r$escapes,0)
+  expect_true(all(diff(r$trace$norm)<0))
+})
+
+test_that("traza distingue origen y estado aceptado", {
+  x <- data.frame(iteration=c(0,1),norm=c(.5,.4),step=c(0,.3),rank=c(0,1),classification=c(0,2),lambda=c(0,.1),kind=c(0,3),evaluations=c(1,2))
+  z <- cin_traza(list(trace=x))
+  expect_true(is.na(z$rank_before[1])); expect_equal(z$rank_before[2],1); expect_equal(z$residual_after,c(.5,.4))
+})

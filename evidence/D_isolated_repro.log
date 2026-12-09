@@ -1,0 +1,4 @@
+MP-F4-D diagnostic: 325 checks PASS
+MP-F4-D diagnostic: 325 checks PASS
+Python MP-F4-D isolated real NumAlg: 33108/33108 PASS
+max_abs_error= 1.2234668247401714e-06

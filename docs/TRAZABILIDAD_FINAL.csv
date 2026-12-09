@@ -1,0 +1,14 @@
+requisito,base,implementacion,validacion_0_6_0,estado_1_0_0
+A,MP-F4-A,src/core.c y src/joint.c,C23 R Python PASS,nucleo 181 PASS local; full pendiente
+B,MP-F4-B,src/fk.c,C23 R Python PASS,fuente identica; full pendiente
+C,MP-F4-C,src/differential.c,C23 R Python PASS,fuente identica; full pendiente
+D,MP-F4-D,src/diagnostic.c,C23 R Python PASS,contraste aislado instalado Python PASS; full pendiente
+E,MP-F4-E,src/inverse.c y src/ik.c,C23 R Python PASS,102 Release y sanitizer y 3197 Python aislado PASS; full pendiente
+API,26 simbolos,headers y manifiestos,26/26 PASS,gate nuevo preparado
+R,adaptadores directos,bindings/R/package/vmar.cinestart,oraculos 199600 PASS,registro y Rd bootstrap; roxygen2 y check pendientes
+Python,ctypes,bindings/python,oraculos 230553 PASS,instalacion 1.0.0 y 3 pytest PASS; 1 full omitido
+Trace,E,cin_traza e interpret_trace,traza observada,interpretacion sin cambio ABI
+Benchmark,prismatico lineal,benchmarks/inverse_nonlinear.py,benchmark lineal PASS,nuevo no lineal preparado
+SPEC originales,Plan Maestro,D04 y SPEC-04–06,no recuperados,pendiente
+Coordenadas generales,Plan Maestro,nq distinto nv,no implementado,requiere decision de alcance o ampliacion
+Distribucion,MP-F4-Final,ZIP SHA256 y GitHub Desktop,base verificada,candidato sin publicacion remota

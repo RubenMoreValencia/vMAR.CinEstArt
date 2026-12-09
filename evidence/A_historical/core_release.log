@@ -1,0 +1,43 @@
+-- The C compiler identification is Clang 17.0.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/local/swift/usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Looking for vmar_na_ad_run
+-- Looking for vmar_na_ad_run - found
+-- Looking for vmar_na_ad_layout
+-- Looking for vmar_na_ad_layout - found
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/cin-build
+[ 25%] Building C object CMakeFiles/vmar_cinestart_core.dir/src/core.c.o
+[ 50%] Linking C shared library libvmar_cinestart_core.so
+[ 50%] Built target vmar_cinestart_core
+[ 75%] Building C object CMakeFiles/test_core.dir/tests/test_core.c.o
+[100%] Linking C executable test_core
+[100%] Built target test_core
+Internal ctest changing into directory: /tmp/cin-build
+UpdateCTestConfiguration  from :/tmp/cin-build/DartConfiguration.tcl
+Parse Config file:/tmp/cin-build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/cin-build/DartConfiguration.tcl
+Parse Config file:/tmp/cin-build/DartConfiguration.tcl
+Test project /tmp/cin-build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: core
+
+1: Test command: /tmp/cin-build/test_core
+1: Working Directory: /tmp/cin-build
+1: Test timeout computed to be: 1500
+1: MP-F4-A core: 181 checks PASS
+1/1 Test #1: core .............................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec

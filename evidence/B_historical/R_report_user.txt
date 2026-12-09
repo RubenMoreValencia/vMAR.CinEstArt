@@ -1,0 +1,9 @@
+Reporte del investigador, RStudio en macOS, versión 0.3.0:
+libvmar_numalg.dylib: OK
+libvmar_geoalgspa.dylib: OK
+libvmar_cinestart.dylib: OK
+R independent pose oracle: 1464 / 1464 PASS
+Evidence: evidence/R-20261209-025201
+R independent FK oracle: 28089 / 28089 PASS
+Evidence: evidence/R-B-20261209-025202
+Los CSV originales y benchmark_fk.csv no fueron aportados. Estas líneas son evidencia informada, no ejecuciones en el contenedor.

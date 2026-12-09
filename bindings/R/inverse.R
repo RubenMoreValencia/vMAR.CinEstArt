@@ -1,0 +1,12 @@
+# Direct native IK adapter. No fallback; status separate from convergence.
+cin_config_inversa <- function(rango_esperado,estrategia=2L,max_iter=150L,max_backtracks=20L,atol=1e-12,rtol=1e-10,cerca=1e-3,lambda_min=.001,lambda_max=.1,tol_residual=1e-9,tol_paso=1e-13,paso_max=.5,beta_postura=0,paso_escape=.3) {
+  c(estrategia,max_iter,max_backtracks,rango_esperado,atol,rtol,cerca,lambda_min,lambda_max,tol_residual,tol_paso,paso_max,beta_postura,paso_escape)
+}
+cin_inversa <- function(dll,marcos,padres,tipos,ejes,home,cuerpo,mascara,p,objetivo,R_objetivo=diag(3),q0,inferior,superior,escala_tarea,escala_articular,postura=q0,cfg) {
+  n<-length(marcos);nq<-length(q0);m<-length(escala_tarea);stopifnot(n>=1L,n<=256L,nq<=255L,m>=1L,m<=6L,length(padres)==n,length(tipos)==n,identical(dim(ejes),c(n,3L)),identical(dim(home),c(n,14L)),length(cuerpo)==1L,length(mascara)==1L,length(p)==3L,length(objetivo)==3L,identical(dim(R_objetivo),c(3L,3L)),all(lengths(list(inferior,superior,escala_articular,postura))==nq),length(cfg)==14L,all(is.finite(cfg)),cfg[2]==trunc(cfg[2]),cfg[2]>=1,cfg[2]<=1000)
+  mascara<-cin_entero(mascara);stopifnot(mascara>=1L,mascara<=15L,m==sum(bitwAnd(mascara,c(1L,2L,4L))!=0L)+3L*as.integer(bitwAnd(mascara,8L)!=0L))
+  a<-as.double(t(ejes));h<-as.double(t(home));task<-as.double(c(p,objetivo,t(R_objetivo)));param<-as.double(c(q0,inferior,superior,escala_articular,postura));cap<-as.integer(12L+nq+m+(cfg[2]+1)*8)
+  r<-.C(getNativeSymbolInfo("vmar_cin_ik_bridge",dll)$address,n=as.integer(n),marcos=cin_entero(marcos),padres=cin_entero(padres),tipos=cin_entero(tipos),axes=a,ac=length(a),home=h,hc=length(h),target=cin_entero(cuerpo),mask=mascara,task=task,tc=15L,params=if(nq)param else double(1),pc=as.integer(5*nq),qc=as.integer(nq),ts=as.double(escala_tarea),m=as.integer(m),cfg=as.double(cfg),cc=14L,out=double(cap),oc=cap,body=-1L,geo=0L,numalg=0L,status=0L,NAOK=TRUE)
+  if(r$status!=0L)stop("CinEstArt ",r$status,"; cuerpo ",r$body,"; GeoAlgSpa ",r$geo,"; NumAlg ",r$numalg)
+  keys<-c("termination","iterations","evaluations","initial_norm","final_norm","rank","classification","sigma_max","retained_min","lambda_final","escapes","path_length");res<-as.list(stats::setNames(r$out[1:12],keys));res$reason<-c("reached","stalled","iteration_limit")[res$termination+1L];res$q<-r$out[12L+seq_len(nq)];res$residual<-r$out[12L+nq+seq_len(m)];res$trace<-as.data.frame(matrix(r$out[12L+nq+m+seq_len(8L*(res$iterations+1L))],ncol=8L,byrow=TRUE));names(res$trace)<-c("iteration","norm","step","rank","classification","lambda","kind","evaluations");res
+}

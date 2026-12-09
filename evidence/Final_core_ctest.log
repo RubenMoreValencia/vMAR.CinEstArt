@@ -1,0 +1,24 @@
+Internal ctest changing into directory: /tmp/final-test/core
+UpdateCTestConfiguration  from :/tmp/final-test/core/DartConfiguration.tcl
+Parse Config file:/tmp/final-test/core/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/final-test/core/DartConfiguration.tcl
+Parse Config file:/tmp/final-test/core/DartConfiguration.tcl
+Test project /tmp/final-test/core
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: core
+
+1: Test command: /tmp/final-test/core/test_core
+1: Working Directory: /tmp/final-test/core
+1: Test timeout computed to be: 1500
+1: MP-F4-A core: 181 checks PASS
+1/1 Test #1: core .............................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
