@@ -1,7 +1,17 @@
-# Distribución y publicación con GitHub Desktop
-1. Descomprimir el ZIP en Downloads; la raíz es `vMAR.CinEstArt`. No abrir ni arrastrar una carpeta interna. Verificar SHA256SUMS antes de ejecutar. Los archivos históricos son evidencia de las versiones indicadas; no son resultados de 1.0.0.
-2. Ejecutar las validaciones nativas, RStudio y Python descritas en README. La carpeta build-mpf4final queda ignorada por Git. No copiar `.dylib`, entornos virtuales ni cachés al repositorio.
-3. Cuando los tres recibos sean PASS, ejecutar `bash scripts/consolidar_gates_final.sh`: verifica que los tres entornos se refieren al mismo conjunto de binarios, recupera documentación R del archivo comprobado, copia recibos seleccionados y regenera el manifiesto. Los CSV originales de A–E pueden incorporarse como evidencia histórica identificada, no sustituir los nuevos. Revisar rutas locales presentes en transcripciones antes de publicar.
-4. Abrir GitHub Desktop. File > Add Local Repository y seleccionar la carpeta raíz. Como no contiene `.git`, aceptar crear un repositorio local allí (o File > New Repository con nombre `vMAR.CinEstArt` y Local Path `~/Downloads`; comprobar que no se cree una raíz anidada). No sobrescribir otro repositorio.
-5. Revisar Changes, especialmente `.gitignore`, README, LICENSE, CITATION y manifest. Primer commit sugerido: `MP-F4-Final: consolidate CinEstArt 1.0.0 candidate`.
-6. Publicar con Publish repository cuando lo autorice el investigador; si el nombre ya existe, no crear duplicados ni forzar cambios, usar el flujo de actualización del repositorio existente. Mantener candidato hasta aprobar el alcance escalar, recuperar contratos rectores o registrar su resolución formal, y validar los gates. Sólo después crear tag `v1.0.0` y release. Este ZIP no realiza publicación remota ni crea historia Git.
+# Distribución y mantenimiento de vMAR.CinEstArt
+
+Repositorio público: [RubenMoreValencia/vMAR.CinEstArt](https://github.com/RubenMoreValencia/vMAR.CinEstArt). Versión matemática 1.0.0; MP-F4-Final HF1 validado el 2026-12-09. MP-F4-Final-DOC actualiza documentación, no el motor.
+
+## Reproducción local
+
+Clonar y seguir [README](../README.md) o [English README](../README.en.md). Verificar SHA256SUMS con `python3 scripts/manifest_final.py`. Ejecutar gates C23, R y Python para validar otro entorno. La carpeta build-mpf4final queda ignorada; no publicar binarios, entornos virtuales, cachés ni datos privados. Tras los tres PASS, `bash scripts/consolidar_gates_final.sh` consolida los recibos locales y la documentación R; no publica automáticamente. Conservar procedencia y versión de evidencias históricas.
+
+## Actualizar desde GitHub Desktop
+
+1. Abrir la carpeta local existente, no crear otro repositorio. Comprobar el remoto.
+2. Fetch origin y Pull origin para sincronizar main antes de editar. Si hay cambios locales, preservar el trabajo; no forzar ni sobrescribir.
+3. Revisar Changes, documentación y archivos excluidos. Después de cambios intencionales, ejecutar `python3 scripts/manifest_final.py --write` y `python3 scripts/manifest_final.py`.
+4. Crear un commit descriptivo y Push origin. Una edición exclusivamente documental no exige recompilar si código, contratos y binarios permanecen idénticos.
+5. Antes de un tag/release definitivo, confirmar autorización del investigador y resolver formalmente la delimitación científica y documentos rectores pendientes. DOC no crea tag/release.
+
+Los [recibos HF1](../evidence/Final_local_gates/) y el [estado científico](../evidence/STATUS.md) distinguen resultados de planes futuros. El manifiesto no verifica archivos ignorados ni sustituye las pruebas matemáticas.

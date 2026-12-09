@@ -1,45 +1,50 @@
-# 1.0.0 — MP-F4-Final candidate
-- Preserve 21 mathematical C source/header/test files of 0.6.0 byte-for-byte; retain 26 native symbols and SOVERSION 0.
-- Formal R consumer package with 9 registered bridges, 13 exports, roxygen source and bootstrap docs; R CMD check pending.
-- Installable Python 1.0.0 with pytest and trace semantics helper; isolated install passed.
-- New nonlinear benchmark, version-specific validation gates, consolidated docs, SHA256 manifest and clean GitHub Desktop folder.
-- No new numerical solver, no remote publication. Final integrated gates and historical scope issues still pending.
+# Changelog
 
-# 0.6.0 — MP-F4-E candidate
-- Add native inverse solver and articulated position/orientation tasks. Preserve mathematical A–D sources. Add accepted-step trace, limits, secondary posture, exploration, and three spectral strategies; isolated execution PASS, full gate pending.
+## 1.0.0 — MP-F4-Final-DOC (2026-12-09)
 
-# 0.4.0 — MP-F4-C candidato
-- Jacobianos de punto/corporal/espacial, direcciones y propagación recursiva de velocidades con GeoAlgSpa y NumAlg.
-- Cinco nuevos símbolos, 19 acumulativos; tests C, R/Python y consumidores instalados preparados.
-- Evidencia histórica de aceptación B; regresión core A y oráculo matemático C referencia-only ejecutados. Gate integral C pendiente.
-- HF1/HF2 preservados; no se duplican motores ni se cambia el alcance escalar de A+B.
+- Bilingual scientific README, navigable evidence and reproducible C23, R and Python examples.
+- Reconcile specification, API/ABI, traceability, publication guide and citation with actual HF1 results.
+- Documentation and SHA-256 manifest only: no change to mathematical code, ABI, dependencies, package versions or experimental data. No tag or release created by DOC.
+- Fixed-root scalar-joint scope maintained; nonscalar coordinates and original SPEC-04–06/D04 resolution remain pending.
 
-# 0.3.0 — MP-F4-B candidate
-- Forward kinematics over rooted trees with explicit external base frame or root identity; relative poses and point action, native GeoAlgSpa composition.
-- Typed C API and flat C/R/Python bindings, transactional pose output per evaluation; 256 bodies, q order unchanged from A.
-- Accumulated A regression, new FK C tests, independent R/Python homogeneous matrix oracles, notebook, installed consumer and symbol gate.
-- HF2-R suffix fix incorporated. Historical macOS A evidence recorded separately. B reference-only and A core regression executed locally; full B runtime pending.
+## 1.0.0 — MP-F4-Final HF1 (2026-12-09)
 
-# 0.2.0 HF2-R
-- R CMake library suffix uses .dylib on Darwin, .so on Linux. User reported 1464/1464 PASS.
+- Align R deployment target to installed libraries (15.7 in the validated run); escape non-ASCII R string and remove unsupported check option.
+- SPDX MIT metadata and license file for Python; receipt preflight and checked roxygen metadata promotion.
+- Native: 7/7 suites Release and ASan/UBSan, 93,889 checks per modality, 26 symbols and four consumers. R: 199,600 checks, R CMD check Status OK (without manual/vignettes). Python: 230,553 checks, 4/4 pytest.
+- Three gates passed and binary fingerprints matched. Nonlinear benchmark: 150/150 reached, maximum normalized residual 4.95e-10. [Published evidence](evidence/Final_local_gates/).
+- No change to mathematical source or ABI.
 
-# 0.2.0 — MP-F4-A partial candidate
-- Initial rooted topology, frame identities, coordinate offsets, explicit nq/nv.
-- Fixed, revolute and prismatic joint exponential coordinates; NumAlg native norm and scale.
-- GeoAlgSpa SE3 joint-pose composition prepared, full build blocked by absent dependency.
-- Native Release/sanitizer checks and independent Python core oracle executed.
+## 1.0.0 — MP-F4-Final initial candidate
 
-## HF1 — flujo operativo (sin cambio de versión del motor)
-- Verificación por blobs fijados a las revisiones de NumAlg y GeoAlgSpa, compatible con ZIP sin .git.
-- Separación de construcción C23/CLion, consumidor instalado, R y Python; R no recompila.
-- Recibos de integridad de dependencias y biblioteca instalada; gate nativo explícito.
+- Preserve 21 native mathematical sources, headers and tests byte-for-byte from 0.6.0; retain 26 symbols and SOVERSION 0.
+- Formal R package (9 registered bridges, 13 exports), installable Python package, trace helper, nonlinear benchmark and consolidated specification.
+- Initial isolated checks passed; initial macOS R check reported two warnings, corrected by HF1.
 
-## 0.5.0 — MP-F4-D candidate
-- Operational acceptance of 0.4.0 per supplied macOS logs; preserve A+B+C mathematical sources and tests.
-- Add normalized spectral diagnostic, explicit expected rank and deficit, condition, log task volume, truncated pseudoinverse, Tikhonov, task projector and null action using real NumAlg. 3 added public symbols.
-- Add isolated actual C23/NumPy tests, cumulative native/R/Python gates, 2R regularization sweep and benchmark. Full macOS/R pending, no publication.
+## 0.6.0 — MP-F4-E
 
-## MP-F4-Final HF1 (1.0.0 candidate)
-- Align R macOS deployment target with installed native libraries; escape non-ASCII code string; remove unsupported check option.
-- Use SPDX MIT Python metadata and include license. Explicit receipt preflight and roxygen metadata promotion.
-- No change to mathematical sources, ABI or native binaries. R and Python gates must be rerun.
+- Local position/orientation IK, accepted-step trace, joint bounds, secondary posture, exploration and three spectral strategies.
+- Operational macOS acceptance: 7 suites, 93,889 native checks per modality, 230,553 Python and 199,600 R. E: 151 conditions, 143 reached, 7 stalled, 1 iteration limit.
+
+## 0.5.0 — MP-F4-D
+
+- Normalized SVD, expected rank, deficit, conditioning, log task volume, pseudoinverse, Tikhonov, task projector and null action using NumAlg.
+- Operational acceptance: 22 symbols, 5 suites and independent R/Python oracles.
+
+## 0.4.0 — MP-F4-C
+
+- Point/body/spatial Jacobians, tangent directions and recursive velocities using GeoAlgSpa and NumAlg.
+- Operational acceptance: 19 symbols, 4 suites, independent oracles and chain/tree benchmark.
+
+## 0.3.0 — MP-F4-B
+
+- Rooted-tree forward kinematics, relative poses, point action, transactional outputs and flat C/R/Python interfaces.
+- Operational acceptance: 14 symbols, 3 suites and independent oracles.
+
+## 0.2.0 — MP-F4-A / HF1 / HF2-R
+
+- Topology, frame IDs, separate nq/nv fields and fixed/revolute/prismatic exponential coordinates.
+- Pinned build-input blobs, installed consumer workflow and integrity receipts.
+- HF2-R uses .dylib on macOS instead of R's .so suffix. Operational native, R and Python acceptance.
+
+Historical records and version-specific specifications remain in [evidence](evidence/) and [docs](docs/).
