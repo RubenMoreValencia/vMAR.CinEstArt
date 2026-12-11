@@ -1,4 +1,4 @@
-"""Run using the installed 1.1.0 library (CINESTART_LIB). Standard Python only."""
+"""Run using the installed 1.2.0 library (CINESTART_LIB). Standard Python only."""
 from vmar_cinestart import Engine
 from vmar_cinestart.second_order import motion2, point_acceleration
 I=[1,0,0,0,1,0,0,0,1]

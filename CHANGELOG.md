@@ -1,3 +1,12 @@
+# 1.2.0 candidate — CIN-H02 (2026-12-11)
+
+- Add immutable prepared topology, cached body order and coordinate offsets, second-order state evaluation, and batched fixed-point tasks.
+- Preserve the accepted 1.1.0 EXT-A base and its 30 public symbols; add seven C symbols. Keep SOVERSION 0 and exact NumAlg 1.2.0 / GeoAlgSpa 1.0.0 dependency pins.
+- Add C, Python, and R interfaces, an installed C consumer, acceptance runners, and paired time/memory benchmark. Native, R and Python acceptance plus benchmark remain pending on the target Mac; this candidate is not a publication receipt.
+- Include `Rinternals.h` and register `.Call` methods in the correct `R_registerRoutines` slot; align Python distribution metadata/tests to version 1.2.0.
+- Align the EXT-A R oracle's package-version guard with the 1.2.0 package under acceptance.
+- CIN-H03 remains closed because the current point-bias API covers the consumer need. CIN-H04 remains deferred under the fixed-root scalar-joint profile. No consumer migration is included.
+
 # 1.1.0 — MP-F4-EXT-A RDOC (2026-12-09)
 
 - Add second-order body kinematics, bias and fixed-point acceleration for F5-S. Four additive symbols; 26 previous symbols preserved. No new external runtime mathematical dependency.

@@ -1,5 +1,6 @@
 #include <vmar_cinestart/fk.h>
 #include <vmar_cinestart/cinestart.h>
+#include "fk_internal.h"
 #include <math.h>
 #include <string.h>
 static int exact_identity(const vmar_geo_se3 *p){
@@ -8,17 +9,15 @@ static int exact_identity(const vmar_geo_se3 *p){
  return 1;
 }
 static vmar_cin_status fail(vmar_cin_fk_detail *d,size_t i,int g,vmar_cin_status s){d->body=i;d->geo=g;return s;}
-vmar_cin_status vmar_cin_fk(const vmar_cin_body *b,size_t n,const double *axes,size_t ac,const vmar_geo_se3 *home,size_t hc,const double *q,size_t qc,vmar_geo_se3 *out,size_t oc,vmar_cin_fk_detail *d){
+vmar_cin_status vmar_cin_fk_topology(const vmar_cin_body *b,size_t n,const double *axes,size_t ac,const vmar_geo_se3 *home,size_t hc,const double *q,size_t qc,const size_t *order,const size_t *offset,const vmar_cin_dimensions *dim,vmar_geo_se3 *out,size_t oc,vmar_cin_fk_detail *d){
  if(!d)return VMAR_CIN_ARGUMENT;
  *d=(vmar_cin_fk_detail){SIZE_MAX,0};
- if(!b||!axes||!home||!out||!n||(!q&&qc))return VMAR_CIN_ARGUMENT;
+ if(!b||!axes||!home||!order||!offset||!dim||!out||!n||(!q&&qc))return VMAR_CIN_ARGUMENT;
  if(n>VMAR_CIN_MAX_BODIES||oc<n)return VMAR_CIN_CAPACITY;
  if(ac!=3*n||hc!=n)return VMAR_CIN_ARGUMENT;
- size_t order[VMAR_CIN_MAX_BODIES],offset[VMAR_CIN_MAX_BODIES];vmar_cin_dimensions dim;
- vmar_cin_status s=vmar_cin_topology(b,n,order,offset,n,&dim);if(s)return s;
- if(qc!=dim.nq)return VMAR_CIN_ARGUMENT;
+ if(dim->root>=n||dim->nq!=dim->nv||qc!=dim->nq)return VMAR_CIN_ARGUMENT;
  vmar_geo_se3 stage[VMAR_CIN_MAX_BODIES];
- size_t r=dim.root;uint32_t world=home[r].to_frame;
+ size_t r=dim->root;uint32_t world=home[r].to_frame;
  if(!world||home[r].from_frame!=b[r].frame)return fail(d,r,0,VMAR_CIN_TOPOLOGY);
  for(size_t j=0;j<n;j++)if(j!=r&&world==b[j].frame)return fail(d,r,0,VMAR_CIN_TOPOLOGY);
  for(size_t j=0;j<n;j++){
@@ -27,7 +26,7 @@ vmar_cin_status vmar_cin_fk(const vmar_cin_body *b,size_t n,const double *axes,s
   for(size_t k=0;k<3;k++)if(!isfinite(home[j].translation[k]))return fail(d,j,0,VMAR_CIN_NONFINITE);
  }
  if(world==b[r].frame&&!exact_identity(home+r))return fail(d,r,0,VMAR_CIN_TOPOLOGY);
- double xi[6];s=vmar_cin_joint_twist(VMAR_CIN_FIXED,axes+3*r,0.,xi);if(s)return fail(d,r,0,s);
+ double xi[6];vmar_cin_status s=vmar_cin_joint_twist(VMAR_CIN_FIXED,axes+3*r,0.,xi);if(s)return fail(d,r,0,s);
  vmar_geo_se3 id;vmar_geo_status g=vmar_geo_se3_identity(b[r].frame,&id);
  if(g==VMAR_GEO_OK)g=vmar_geo_se3_compose(home+r,&id,stage+r);
  if(g!=VMAR_GEO_OK)return fail(d,r,(int)g,VMAR_CIN_GEO);
@@ -39,6 +38,16 @@ vmar_cin_status vmar_cin_fk(const vmar_cin_body *b,size_t n,const double *axes,s
   if(g!=VMAR_GEO_OK)return fail(d,i,(int)g,VMAR_CIN_GEO);
  }
  memcpy(out,stage,n*sizeof *out);return VMAR_CIN_OK;
+}
+vmar_cin_status vmar_cin_fk(const vmar_cin_body *b,size_t n,const double *axes,size_t ac,const vmar_geo_se3 *home,size_t hc,const double *q,size_t qc,vmar_geo_se3 *out,size_t oc,vmar_cin_fk_detail *d){
+ if(!d)return VMAR_CIN_ARGUMENT;
+ *d=(vmar_cin_fk_detail){SIZE_MAX,0};
+ if(!b||!axes||!home||!out||!n||(!q&&qc))return VMAR_CIN_ARGUMENT;
+ if(n>VMAR_CIN_MAX_BODIES||oc<n)return VMAR_CIN_CAPACITY;
+ if(ac!=3*n||hc!=n)return VMAR_CIN_ARGUMENT;
+ size_t order[VMAR_CIN_MAX_BODIES],offset[VMAR_CIN_MAX_BODIES];vmar_cin_dimensions dim;
+ vmar_cin_status s=vmar_cin_topology(b,n,order,offset,n,&dim);if(s)return s;
+ return vmar_cin_fk_topology(b,n,axes,ac,home,hc,q,qc,order,offset,&dim,out,oc,d);
 }
 vmar_cin_status vmar_cin_relative(const vmar_geo_se3 *a,const vmar_geo_se3 *b,vmar_geo_se3 *out,int *geo){
  if(!a||!b||!out||!geo)return VMAR_CIN_ARGUMENT;

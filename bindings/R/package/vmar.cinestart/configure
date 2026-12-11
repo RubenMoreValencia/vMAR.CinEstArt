@@ -5,7 +5,7 @@ case "$prefix" in *[!a-zA-Z0-9_./-]*) echo "Use a prefix without spaces or shell
 case "$(uname -s)" in Darwin) ext=dylib;; Linux) ext=so;; *) echo "Unsupported platform" >&2; exit 1;; esac
 test -f "$prefix/include/vmar_cinestart/cinestart.h"
 test -f "$prefix/lib/libvmar_cinestart.$ext"
-grep -Eq 'PACKAGE_VERSION "1\.1\.0"' "$prefix/lib/cmake/vmar_cinestart/vmar_cinestartConfigVersion.cmake" || { echo "Expected CinEstArt 1.1.0" >&2; exit 1; }
+grep -Eq 'PACKAGE_VERSION "1\.2\.0"' "$prefix/lib/cmake/vmar_cinestart/vmar_cinestartConfigVersion.cmake" || { echo "Expected CinEstArt 1.2.0" >&2; exit 1; }
 # Match the minimum deployment target of the actual installed dependencies.
 # Darwin clang must see the same explicit target at compile and link time.
 macflags=

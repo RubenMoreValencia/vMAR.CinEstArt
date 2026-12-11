@@ -88,3 +88,5 @@ class Engine:
     def velocities(self,frames,parents,kinds,axes,home,q,v):
         """n x 12: body(6), spatial(6) per body, fixed base."""
         return self._diff(3,frames,parents,kinds,axes,home,q,-1,[],v,1)
+
+from .prepared import PreparedModel

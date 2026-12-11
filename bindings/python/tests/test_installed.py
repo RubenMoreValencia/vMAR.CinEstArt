@@ -11,7 +11,7 @@ def engine():
     return Engine(os.environ["CINESTART_LIB"])
 
 def test_version_and_core(engine):
-    assert version("vmar-cinestart")=="1.1.0"
+    assert version("vmar-cinestart")=="1.2.0"
     assert engine.topology([1,2],[-1,0],[0,1])["nq"]==1
     assert engine.twist(1,[0,0,1],.5)==pytest.approx([0,0,.5,0,0,0])
     with pytest.raises(ValueError):engine.twist(1,[0,0,2],.5)

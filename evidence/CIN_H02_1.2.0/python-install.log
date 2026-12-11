@@ -1,0 +1,11 @@
+Processing /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/python-src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: vmar-cinestart
+  Building wheel for vmar-cinestart (pyproject.toml): started
+  Building wheel for vmar-cinestart (pyproject.toml): finished with status 'done'
+  Created wheel for vmar-cinestart: filename=vmar_cinestart-1.2.0-py3-none-any.whl size=9957 sha256=981ed30b28058f577522394435ae428414f1eb7d24e445093c0f9e32dc7db87e
+  Stored in directory: /private/var/folders/6n/qtgq9mpn6xs322m0_cgqvp240000gn/T/pip-ephem-wheel-cache-a5twgd0w/wheels/44/79/00/b7574300876ae23e91efc5ed6f5d1f442ad922e1d9692f19bd
+Successfully built vmar-cinestart
+Installing collected packages: vmar-cinestart
+Successfully installed vmar-cinestart-1.2.0

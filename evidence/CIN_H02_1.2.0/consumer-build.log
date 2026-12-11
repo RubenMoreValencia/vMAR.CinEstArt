@@ -1,0 +1,18 @@
+Consolidate compiler generated dependencies of target cin_consumer_EXT_A
+Consolidate compiler generated dependencies of target cin_consumer_E
+Consolidate compiler generated dependencies of target cin_consumer_CIN_H02
+Consolidate compiler generated dependencies of target cin_consumer_C
+[ 16%] Linking C executable cin_consumer_EXT_A
+[ 16%] Linking C executable cin_consumer_CIN_H02
+[ 33%] Linking C executable cin_consumer_E
+[ 33%] Linking C executable cin_consumer_C
+[ 66%] Built target cin_consumer_E
+[ 66%] Built target cin_consumer_EXT_A
+[ 66%] Built target cin_consumer_C
+[ 66%] Built target cin_consumer_CIN_H02
+Consolidate compiler generated dependencies of target cin_consumer_D
+Consolidate compiler generated dependencies of target cin_consumer
+[ 75%] Linking C executable cin_consumer_D
+[ 83%] Linking C executable cin_consumer
+[100%] Built target cin_consumer
+[100%] Built target cin_consumer_D

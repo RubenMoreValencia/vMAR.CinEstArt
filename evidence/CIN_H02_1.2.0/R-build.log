@@ -1,0 +1,9 @@
+* checking for file ‘/Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/R-source/vmar.cinestart/DESCRIPTION’ ... OK
+* preparing ‘vmar.cinestart’:
+* checking DESCRIPTION meta-information ... OK
+* cleaning src
+* running ‘cleanup’
+* checking for LF line-endings in source and make files and shell scripts
+* checking for empty or unneeded directories
+* building ‘vmar.cinestart_1.2.0.tar.gz’
+

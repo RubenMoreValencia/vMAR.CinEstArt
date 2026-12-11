@@ -1,6 +1,8 @@
 #include <vmar_cinestart/cinestart.h>
 #include <vmar_geoalgspa/spatial.h>
 #include <vmar_numalg/numalg.h>
+#include "fk_internal.h"
+#include "prepared_internal.h"
 #include <math.h>
 #include <string.h>
 #define M VMAR_CIN_MAX_BODIES
@@ -8,18 +10,17 @@ static int finite_values(const double *x,size_t n){for(size_t i=0;i<n;i++)if(!is
 static vmar_cin_status fail(vmar_cin_second_detail *d,size_t i,int g,int na,vmar_cin_status s){*d=(vmar_cin_second_detail){i,g,na};return s;}
 static vmar_na_status axpy(size_t n,double k,const double *x,const double *y,double *z){double w[6];return vmar_na_axpy(k,(vmar_na_vec){x,n,1,n},(vmar_na_vec){y,n,1,n},(vmar_na_vec_mut){z,n,1,n},(vmar_na_workspace){w,6});}
 static vmar_na_status scale6(double k,const double *x,double *z){double w[6];return vmar_na_scale_vec(k,(vmar_na_vec){x,6,1,6},(vmar_na_vec_mut){z,6,1,6},(vmar_na_workspace){w,6});}
-vmar_cin_status vmar_cin_motion2(const vmar_cin_body *b,size_t n,const double *axes,size_t ac,const vmar_geo_se3 *home,size_t hc,const double *q,size_t qc,const double *v,size_t vc,const double *a,size_t alc,vmar_cin_motion2_state *out,size_t oc,vmar_cin_second_detail *d){
+static vmar_cin_status motion2_topology(const vmar_cin_body *b,size_t n,const double *axes,const vmar_geo_se3 *home,const size_t *order,const size_t *offset,const vmar_cin_dimensions *dim,const double *q,size_t qc,const double *v,size_t vc,const double *a,size_t alc,vmar_cin_motion2_state *out,size_t oc,vmar_cin_second_detail *d){
  if(!d)return VMAR_CIN_ARGUMENT;
  *d=(vmar_cin_second_detail){SIZE_MAX,0,0};
- if(!b||!axes||!home||!out||!n||(!q&&qc)||(!v&&vc)||(!a&&alc))return VMAR_CIN_ARGUMENT;
+ if(!b||!axes||!home||!order||!offset||!dim||!out||!n||(!q&&qc)||(!v&&vc)||(!a&&alc))return VMAR_CIN_ARGUMENT;
  if(n>M||qc>=M||oc<n)return VMAR_CIN_CAPACITY;
- if(vc!=qc||alc!=qc||ac!=3*n||hc!=n)return VMAR_CIN_ARGUMENT;
+ if(vc!=qc||alc!=qc||dim->nq!=qc||dim->nv!=qc)return VMAR_CIN_ARGUMENT;
  if(!finite_values(v,vc)||!finite_values(a,alc)||!finite_values(q,qc))return VMAR_CIN_NONFINITE;
  vmar_cin_motion2_state z[M];memset(z,0,sizeof z);
- vmar_geo_se3 pose[M];size_t order[M],offset[M];vmar_cin_dimensions dim;vmar_cin_fk_detail fd;
- vmar_cin_status s=vmar_cin_fk(b,n,axes,ac,home,hc,q,qc,pose,M,&fd);
+ vmar_geo_se3 pose[M];vmar_cin_fk_detail fd;
+ vmar_cin_status s=vmar_cin_fk_topology(b,n,axes,3*n,home,n,q,qc,order,offset,dim,pose,M,&fd);
  if(s)return fail(d,fd.body,fd.geo,0,s);
- s=vmar_cin_topology(b,n,order,offset,M,&dim);if(s)return s;
  for(size_t i=0;i<n;i++)z[i].pose=pose[i];
  for(size_t j=1;j<n;j++){
   size_t i=order[j],p=b[i].parent,k=offset[i];vmar_geo_se3 rel,x;int gi=0;
@@ -45,6 +46,51 @@ vmar_cin_status vmar_cin_motion2(const vmar_cin_body *b,size_t n,const double *a
   memcpy(z[i].acceleration,tmp2,sizeof tmp2);
  }
  memcpy(out,z,n*sizeof *out);return VMAR_CIN_OK;
+}
+vmar_cin_status vmar_cin_motion2(const vmar_cin_body *b,size_t n,const double *axes,size_t ac,const vmar_geo_se3 *home,size_t hc,const double *q,size_t qc,const double *v,size_t vc,const double *a,size_t alc,vmar_cin_motion2_state *out,size_t oc,vmar_cin_second_detail *d){
+ if(!d)return VMAR_CIN_ARGUMENT;
+ *d=(vmar_cin_second_detail){SIZE_MAX,0,0};
+ if(!b||!axes||!home||!out||!n||(!q&&qc)||(!v&&vc)||(!a&&alc))return VMAR_CIN_ARGUMENT;
+ if(n>M||qc>=M||oc<n)return VMAR_CIN_CAPACITY;
+ if(vc!=qc||alc!=qc||ac!=3*n||hc!=n)return VMAR_CIN_ARGUMENT;
+ size_t order[M],offset[M];vmar_cin_dimensions dim;
+ vmar_cin_status s=vmar_cin_topology(b,n,order,offset,M,&dim);if(s)return s;
+ return motion2_topology(b,n,axes,home,order,offset,&dim,q,qc,v,vc,a,alc,out,oc,d);
+}
+
+vmar_cin_status vmar_cin_motion2_prepared(const vmar_cin_prepared_model *m,const double *q,size_t qc,const double *v,size_t vc,const double *a,size_t ac,vmar_cin_motion2_state *out,size_t oc,vmar_cin_prepared_detail *pd){
+ if(!pd)return VMAR_CIN_ARGUMENT;
+ *pd=(vmar_cin_prepared_detail){SIZE_MAX,0,0};
+ if(!vmar_cin_prepared_valid(m)||!out||(!q&&qc)||(!v&&vc)||(!a&&ac))return VMAR_CIN_ARGUMENT;
+ vmar_cin_second_detail d;vmar_cin_status s=motion2_topology(m->bodies,m->n,m->axes,m->home,m->order,m->offset,&m->dim,q,qc,v,vc,a,ac,out,oc,&d);
+ pd->body=d.body;pd->geo=d.geo;pd->numalg=d.numalg;
+ return s;
+}
+
+vmar_cin_status vmar_cin_tasks2_prepared(const vmar_cin_prepared_model *m,const double *q,size_t qc,const double *v,size_t vc,const double *a,size_t ac,const vmar_cin_task_point *tasks,size_t nt,vmar_cin_task_state *out,size_t oc,vmar_cin_prepared_detail *pd){
+ if(!pd)return VMAR_CIN_ARGUMENT;
+ *pd=(vmar_cin_prepared_detail){SIZE_MAX,0,0};
+ if(!vmar_cin_prepared_valid(m)||!out||(!tasks&&nt)||(!q&&qc)||(!v&&vc)||(!a&&ac))return VMAR_CIN_ARGUMENT;
+ if(nt>VMAR_CIN_MAX_TASKS||oc<nt)return VMAR_CIN_CAPACITY;
+ vmar_cin_motion2_state state[M];vmar_cin_prepared_detail d;
+ vmar_cin_status s=vmar_cin_motion2_prepared(m,q,qc,v,vc,a,ac,state,m->n,&d);
+ if(s){*pd=d;return s;}
+ vmar_cin_task_state z[VMAR_CIN_MAX_TASKS];
+ for(size_t i=0;i<nt;i++){
+  if(tasks[i].body>=m->n){pd->body=tasks[i].body;return VMAR_CIN_ARGUMENT;}
+  if(!finite_values(tasks[i].point,3)){pd->body=tasks[i].body;return VMAR_CIN_NONFINITE;}
+  const vmar_cin_motion2_state *st=state+tasks[i].body;vmar_cin_second_detail sd;
+  s=vmar_cin_point(&st->pose,tasks[i].point,z[i].position,&pd->geo);
+  if(s){pd->body=tasks[i].body;return s;}
+  double motion[6];
+  s=vmar_cin_point_acceleration(&st->pose,st->velocity,st->acceleration,tasks[i].point,motion,&sd);
+  if(s){pd->body=tasks[i].body;pd->geo=sd.geo;pd->numalg=sd.numalg;return s;}
+  memcpy(z[i].velocity,motion,3*sizeof(double));memcpy(z[i].acceleration,motion+3,3*sizeof(double));
+  s=vmar_cin_point_acceleration(&st->pose,st->velocity,st->bias,tasks[i].point,motion,&sd);
+  if(s){pd->body=tasks[i].body;pd->geo=sd.geo;pd->numalg=sd.numalg;return s;}
+  memcpy(z[i].bias,motion+3,3*sizeof(double));
+ }
+ memcpy(out,z,nt*sizeof *out);return VMAR_CIN_OK;
 }
 /* Reuse spatial cross operator for a 3D cross product (angular block). */
 static vmar_geo_status cross3(const double *a,const double *b,double *out){double x[6]={a[0],a[1],a[2],0,0,0},y[6]={b[0],b[1],b[2],0,0,0},z[6];vmar_geo_status g=vmar_geo_spatial_cross_motion(x,y,z);if(!g)memcpy(out,z,3*sizeof(double));return g;}

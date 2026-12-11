@@ -3,7 +3,7 @@
 args <- commandArgs(trailingOnly=TRUE)
 stopifnot(length(args)==2L)
 library(vmar.cinestart,lib.loc=args[1])
-stopifnot(as.character(utils::packageVersion('vmar.cinestart'))=='1.1.0')
+stopifnot(as.character(utils::packageVersion('vmar.cinestart'))=='1.2.0')
 rows<-list()
 record<-function(case,op,body,x,y,tol=2e-10){x<-as.double(x);y<-as.double(y);stopifnot(length(x)==length(y));e<-abs(x-y);lim<-tol*pmax(1,abs(y));rows[[length(rows)+1L]]<<-data.frame(case,op,body,component=seq_along(x),actual=x,reference=y,error=e,tolerance=lim,pass=is.finite(e)&e<=lim)}
 skew<-function(x)matrix(c(0,-x[3],x[2],x[3],0,-x[1],-x[2],x[1],0),3,byrow=TRUE)

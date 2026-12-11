@@ -1,21 +1,22 @@
-# vMAR.CinEstArt 1.1.0 — Articulated-system kinematics
+# vMAR.CinEstArt 1.2.0 — Articulated-system kinematics
 
 **Scientific C23 engine · DSNeuralRNAS philosophy · vMAR ecosystem**  
 Author: Rubén Alexander More Valencia.
 
-[Español](README.md) · [EXT-A contract](docs/SPEC_MP_F4_EXT_A.md) · [API 1.1.0](docs/API_ABI_1.1.0.md) · [Evidence](evidence/EXT_A/STATUS.md) · [MIT](LICENSE)
+[Español](README.md) · [CIN-H02 dossier](docs/CIN_H02_1.2.0.md) · [API 1.2.0](docs/API_ABI_1.2.0.md) · [EXT-A contract](docs/SPEC_MP_F4_EXT_A.md) · [MIT](LICENSE)
 
-**Status:** MP-F4-EXT-A validated on December 9, 2026, on Intel macOS, with RDOC regeneration and R CMD check `Status: OK`. Validation covers the implemented fixed-root, scalar-joint profile. Remote publication and release tags remain the researcher's decision.
+**Folder status:** CIN-H02 1.2.0 passed the native, Python and R gates on Intel macOS on December 11, 2026. The paired benchmark ran 50 conditions; no general performance improvement is claimed. Before committing, copy its results and receipts from `CIN_WORK/evidence` to `evidence/CIN_H02_1.2.0/`, update the manifest, and review the folder in GitHub Desktop. Remote publication remains the researcher’s decision.
 
 ## Architecture and capabilities
 
 ```mermaid
 flowchart TD
     N[NumAlg 1.2.0] --> G[GeoAlgSpa 1.0.0]
-    N --> C[CinEstArt 1.1.0]
+    N --> C[CinEstArt 1.2.0 candidate]
     G --> C
     C --> A[A-E: topology, poses, Jacobians, diagnostics, IK]
     C --> X[EXT-A: accelerations and bias]
+    C --> H[CIN-H02: prepared model and batched tasks]
     A --> D[F5-S: intended dynamics consumer]
     X --> D
     C --> R[R: registered interface]
@@ -30,8 +31,11 @@ flowchart TD
 | D | SVD, rank, conditioning, pseudoinverse, Tikhonov and projectors |
 | E | Local inverse kinematics, bounds, secondary posture and geometric exploration |
 | EXT-A | Poses, body twists, twist derivatives, bias and fixed-point acceleration |
+| CIN-H02 | Immutable topology preparation and batched point-task evaluation |
 
-Capacity: 1–256 bodies, 0–255 scalar coordinates, up to 32 tangent directions, inverse tasks of 1–6 components. The 26 previous C23 symbols are preserved; four are added. The CMake package requires exact version 1.1.0. A–E mathematical sources are unchanged.
+Capacity: 1–256 bodies, 0–255 scalar coordinates, up to 32 tangent directions, 1–6 inverse-task components, and up to 256 point tasks per batch. The 30 public C23 symbols from 1.1.0 are preserved and seven CIN-H02 symbols are added. CMake requires GeoAlgSpa 1.0.0 exactly. The source gate verifies NumAlg 1.2.0 by commit and pinned files because its CMake package has no version metadata. SOVERSION stays 0; consumers of CinEstArt 1.2.0 must request the exact version.
+
+The prepared handle copies topology, axes and home poses; state evaluation reuses body order and coordinate offsets. The batch propagates second-order kinematics once and evaluates position, velocity, acceleration and bias for multiple points. No consumer is migrated, real-time behavior is not certified, and no speedup is claimed until measured.
 
 ## Second order and the F5-S consumer contract
 
@@ -47,14 +51,16 @@ $$c_i=A_i(q,v,0).$$
 
 GeoAlgSpa supplies transforms and spatial algebra, NumAlg numerical algebra. Neither NumPy nor R is a runtime mathematical engine. The new oracles use standard Python and base R; historical regression tools retain their test dependencies (including NumPy in D/E).
 
-## Recorded reproducible validation
+## Accepted 1.1.0 baseline evidence (historical for CIN-H02)
+
+The table below records prior EXT-A 1.1.0 acceptance. It does not establish CIN-H02 1.2.0 acceptance; results for the new scope must be recorded under `$CIN_WORK/evidence` by the new sequence.
 
 | Environment | Cumulative checks | Evidence |
 |---|---:|---|
 | C23 | 98,607 per modality | [Release](evidence/EXT_A/local_gates/cin-ctest.log), [ASan/UBSan](evidence/EXT_A/local_gates/san-ctest.log): 8/8 suites |
 | Python | 286,017 | [5/5 pytest](evidence/EXT_A/local_gates/python-pytest.log), [EXT-A 55,464](evidence/EXT_A/local_gates/python_EXT_A.log) |
 | R | 232,948 | [R CMD check OK](evidence/EXT_A/local_gates/R-check.log), [EXT-A 33,348](evidence/EXT_A/local_gates/R_EXT_A.log) |
-| ABI | 30 symbols | [Record](evidence/EXT_A/local_gates/public-symbols.txt) |
+| ABI | 30 symbols from 1.1.0 | [Historical record](evidence/EXT_A/local_gates/public-symbols.txt) |
 | F5-S | PASS | [Pendulum torque](evidence/EXT_A/local_gates/consumer_EXT_A.log) |
 
 **617,572 cumulative computational checks** (one C23 modality + R + Python), not independent statistical samples. EXT-A adds 93,530 checks. New raw oracle CSVs are available ([Python](evidence/EXT_A/local_gates/python_EXT_A.csv), [R](evidence/EXT_A/local_gates/R_EXT_A.csv)); A–E totals are from the researcher's execution records. R check used no-manual/no-build-vignettes options; this does not constitute CRAN certification. [Receipts](evidence/EXT_A/local_gates/) identify the same native libraries. The 1.0.0 evidence in `evidence/Final_local_gates` is historical.
@@ -81,16 +87,17 @@ export NUMALG_SOURCE="$(cd ../vMAR.NumAlg && pwd)"
 export GEOALGSPA_SOURCE="$(cd ../vMAR.GeoAlgSpa && pwd)"
 # On Intel macOS, to reproduce the validated profile:
 # export MACOSX_DEPLOYMENT_TARGET=15.7
-bash scripts/validar_mpf4exta_c23.sh deps
-bash scripts/validar_mpf4exta_c23.sh native
+bash scripts/validar_cin_h02_1_2_0.sh deps
+bash scripts/validar_cin_h02_1_2_0.sh native
 ```
 
-CLion: open the root, Release profile, set `CMAKE_PREFIX_PATH` to the absolute `build-mpf4exta/prefix` path, `BUILD_TESTING=ON`, `CIN_CORE_ONLY=OFF`. Do not use the historical 1.0.0 validation scripts for 1.1.0. C23 consumers link `vmar::vmar_cinestart`; see the [F5-S example](examples/consumer_EXT_A.c).
+CLion: open the root, Release profile, set `CMAKE_PREFIX_PATH` to the absolute `build-cin-h02/prefix` path, `BUILD_TESTING=ON`, `CIN_CORE_ONLY=OFF`. C23 consumers link `vmar::vmar_cinestart`; see the [F5-S example](examples/consumer_EXT_A.c) and [CIN-H02 consumer](examples/consumer_CIN_H02.c).
 
 ```bash
-cmake -S examples -B build-consumer -DCMAKE_PREFIX_PATH="$PWD/build-mpf4exta/prefix"
+cmake -S examples -B build-consumer -DCMAKE_PREFIX_PATH="$PWD/build-cin-h02/prefix"
 cmake --build build-consumer
 ./build-consumer/cin_consumer_EXT_A
+./build-consumer/cin_consumer_CIN_H02
 ```
 
 ## RStudio — vmar.cinestart package
@@ -99,11 +106,11 @@ From the repository root, in a fresh session after the native gate:
 
 ```r
 # If test tools are missing: install.packages(c("roxygen2", "testthat"))
-source("reference/run_in_RStudio_MP_F4_EXT_A.R", encoding="UTF-8")
+source("reference/run_in_RStudio_CIN_H02_1_2_0.R", encoding="UTF-8")
 source("examples/example_EXT_A.R", encoding="UTF-8")
 ```
 
-The runner generates NAMESPACE/Rd, builds, checks and installs 1.1.0. RDOC regenerates both new help files in staging. The example uses the checked installation namespace. [R package sources and documentation](bindings/R/package/vmar.cinestart/).
+The runner requires the native PASS gate, generates NAMESPACE/Rd, builds, checks and installs package 1.2.0 in staging, and includes prepared-wrapper tests. [R package sources and documentation](bindings/R/package/vmar.cinestart/).
 
 ## Python — vmar-cinestart package
 
@@ -114,11 +121,11 @@ python3 -m venv "$HOME/.venvs/cinestart"
 source "$HOME/.venvs/cinestart/bin/activate"
 python -m pip install 'setuptools>=77' wheel numpy pytest
 export PYTHON="$(command -v python)"
-bash scripts/validar_mpf4exta_python.sh
-export PYTHONPATH="$PWD/build-mpf4exta/python-site"
+bash scripts/validar_cin_h02_1_2_0.sh python
+export PYTHONPATH="$CIN_WORK/python-site"
 case "$(uname -s)" in
-  Darwin) export CINESTART_LIB="$PWD/build-mpf4exta/prefix/lib/libvmar_cinestart.dylib";;
-  Linux) export CINESTART_LIB="$PWD/build-mpf4exta/prefix/lib/libvmar_cinestart.so";;
+  Darwin) export CINESTART_LIB="$CIN_WORK/prefix/lib/libvmar_cinestart.dylib";;
+  Linux) export CINESTART_LIB="$CIN_WORK/prefix/lib/libvmar_cinestart.so";;
 esac
 "$PYTHON" examples/example_EXT_A.py
 ```
@@ -130,7 +137,7 @@ NumPy is installed here for historical regressions only, not as a package depend
     --out build-mpf4exta/evidence/python_EXT_A.csv
 ```
 
-After all three gates pass, `bash scripts/consolidar_gates_exta.sh` promotes checked documentation and records new evidence. It does not publish remotely.
+After the C23, Python and R gates pass, copy the acceptance receipts and benchmark from `$CIN_WORK/evidence` into `evidence/CIN_H02_1.2.0/`, then update and verify the manifest. The [acceptance sequence](docs/SECUENCIA_ACEPTACION_CIN_H02_1.2.0.md) lists the files. Historical `consolidar_gates_exta.sh` and `consolidar_gates_final.sh` belong to earlier milestones; do not use them to close CIN-H02.
 
 ## Documentation, scope and continuity
 

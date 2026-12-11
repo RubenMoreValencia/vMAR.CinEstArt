@@ -1,0 +1,80 @@
+Internal ctest changing into directory: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release
+UpdateCTestConfiguration  from :/Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/DartConfiguration.tcl
+Parse Config file:/Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/DartConfiguration.tcl
+Parse Config file:/Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/DartConfiguration.tcl
+Test project /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: core
+
+1: Test command: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/test_core
+1: Test timeout computed to be: 1500
+1: MP-F4-A core: 181 checks PASS
+1/9 Test #1: core .............................   Passed    0.99 sec
+test 2
+    Start 2: joint
+
+2: Test command: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/test_joint
+2: Test timeout computed to be: 1500
+2: MP-F4-A joint oracle PASS
+2: 535 checks
+2/9 Test #2: joint ............................   Passed    0.31 sec
+test 3
+    Start 3: fk
+
+3: Test command: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/test_fk
+3: Test timeout computed to be: 1500
+3: MP-F4-B FK: 18330 checks PASS
+3/9 Test #3: fk ...............................   Passed    0.35 sec
+test 4
+    Start 4: differential
+
+4: Test command: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/test_differential
+4: Test timeout computed to be: 1500
+4: MP-F4-C differential: 74321 checks PASS
+4/9 Test #4: differential .....................   Passed    0.48 sec
+test 5
+    Start 5: diagnostic
+
+5: Test command: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/test_diagnostic
+5: Test timeout computed to be: 1500
+5: MP-F4-D diagnostic: 325 checks PASS
+5/9 Test #5: diagnostic .......................   Passed    0.33 sec
+test 6
+    Start 6: inverse
+
+6: Test command: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/test_inverse
+6: Test timeout computed to be: 1500
+6: MP-F4-E inverse: 102 checks PASS
+6/9 Test #6: inverse ..........................   Passed    0.32 sec
+test 7
+    Start 7: ik
+
+7: Test command: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/test_ik
+7: Test timeout computed to be: 1500
+7: MP-F4-E integrated IK: 95 checks PASS
+7/9 Test #7: ik ...............................   Passed    0.37 sec
+test 8
+    Start 8: second_order
+
+8: Test command: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/test_second_order
+8: Test timeout computed to be: 1500
+8: MP-F4-EXT-A second order: 4718 checks PASS
+8/9 Test #8: second_order .....................   Passed    0.41 sec
+test 9
+    Start 9: prepared
+
+9: Test command: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/release/test_prepared
+9: Test timeout computed to be: 1500
+9: prepared CIN-H02 PASS
+9/9 Test #9: prepared .........................   Passed    0.34 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   3.92 sec

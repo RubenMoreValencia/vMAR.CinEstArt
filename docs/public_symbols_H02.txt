@@ -1,0 +1,7 @@
+vmar_cin_prepared_abi
+vmar_cin_prepared_query
+vmar_cin_prepared_storage_bytes
+vmar_cin_prepared_create
+vmar_cin_prepared_destroy
+vmar_cin_motion2_prepared
+vmar_cin_tasks2_prepared

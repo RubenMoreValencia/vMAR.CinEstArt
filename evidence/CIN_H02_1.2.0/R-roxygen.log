@@ -1,0 +1,20 @@
+Writing 'NAMESPACE'
+ℹ Loading vmar.cinestart
+ℹ Re-compiling vmar.cinestart (debug build)
+── R CMD INSTALL ───────────────────────────────────────────────────────────────
+* installing *source* package ‘vmar.cinestart’ ...
+** this is package ‘vmar.cinestart’ version ‘1.2.0’
+** using staged installation
+CinEstArt R HF1: macOS deployment target 15.7
+** libs
+using C compiler: ‘Apple clang version 17.0.0 (clang-1700.6.4.2)’
+using SDK: ‘MacOSX26.2.sdk’
+clang -I"/Library/Frameworks/R.framework/Resources/include" -DNDEBUG -I/Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include  -I/opt/R/x86_64/include   -mmacosx-version-min=15.7 -fPIC  -falign-functions=64 -Wall -g -O2  -UNDEBUG -Wall -pedantic -g -O0 -c init.c -o init.o
+clang -dynamiclib -Wl,-headerpad_max_install_names -undefined dynamic_lookup -L/Library/Frameworks/R.framework/Resources/lib -L/opt/R/x86_64/lib -o vmar.cinestart.so init.o -mmacosx-version-min=15.7 -L/Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/lib -lvmar_cinestart -Wl,-rpath,/Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/lib -F/Library/Frameworks/R.framework/.. -framework R
+installing to /private/var/folders/6n/qtgq9mpn6xs322m0_cgqvp240000gn/T/Rtmpy5hmm8/devtools_install_82ee3eb3e5c5/00LOCK-vmar.cinestart/00new/vmar.cinestart/libs
+** checking absolute paths in shared objects and dynamic libraries
+* DONE (vmar.cinestart)
+Writing 'vmar.cinestart-package.Rd'
+Writing 'cin_preparar_modelo.Rd'
+Writing 'cin_movimiento2_preparado.Rd'
+Writing 'cin_tareas2_preparadas.Rd'

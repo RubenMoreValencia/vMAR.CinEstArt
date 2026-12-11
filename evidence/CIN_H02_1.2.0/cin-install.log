@@ -1,0 +1,19 @@
+-- Install configuration: "Release"
+-- Installing: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/lib/libvmar_cinestart.1.2.0.dylib
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/lib/libvmar_cinestart.0.dylib
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/lib/libvmar_cinestart.dylib
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include/vmar_cinestart
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include/vmar_cinestart/differential.h
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include/vmar_cinestart/core.h
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include/vmar_cinestart/inverse.h
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include/vmar_cinestart/prepared.h
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include/vmar_cinestart/second_order.h
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include/vmar_cinestart/diagnostic.h
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include/vmar_cinestart/ik.h
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include/vmar_cinestart/fk.h
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/include/vmar_cinestart/cinestart.h
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/lib/cmake/vmar_cinestart/cinTargets.cmake
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/lib/cmake/vmar_cinestart/cinTargets-release.cmake
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/lib/cmake/vmar_cinestart/vmar_cinestartConfig.cmake
+-- Up-to-date: /Users/rubenmorevalencia/Desktop/vMAR_Proyecto/Validacion_CinEstArt_CIN-H02_1.2.0_run2/prefix/lib/cmake/vmar_cinestart/vmar_cinestartConfigVersion.cmake
